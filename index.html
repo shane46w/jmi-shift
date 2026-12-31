@@ -1,0 +1,2808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JMI Shift" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Shaun Clark: JMI Shift</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 70%, #020617 100%);
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 860px;
+      background: #f1f5f9;
+      color: #0f172a;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15);
+    }
+    @media (min-width: 460px) {
+      .phone-frame {
+        height: 92vh;
+        height: 92dvh;
+        border-radius: 28px;
+        border: 6px solid #1e293b;
+      }
+    }
+    @keyframes ringVibrate {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      15% { transform: translateX(-4px) rotate(-2deg); }
+      30% { transform: translateX(4px) rotate(2deg); }
+      45% { transform: translateX(-3px) rotate(-1.5deg); }
+      60% { transform: translateX(3px) rotate(1.5deg); }
+      75% { transform: translateX(-2px) rotate(-1deg); }
+    }
+    .animate-ring { animation: ringVibrate 0.55s infinite; }
+
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    .urgent-pulse { animation: pulseUrgent 1.4s infinite; }
+
+    @keyframes pulseRush {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+      50% { box-shadow: 0 0 0 9px rgba(245, 158, 11, 0); }
+    }
+    .rush-pulse { animation: pulseRush 1.05s infinite; }
+
+    @keyframes floatPop {
+      0% { transform: translate(-50%, 6px) scale(0.75); opacity: 0; }
+      18% { transform: translate(-50%, -12px) scale(1.14); opacity: 1; }
+      100% { transform: translate(-50%, -68px) scale(0.95); opacity: 0; }
+    }
+    .float-toast {
+      animation: floatPop 1.25s ease-out forwards;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(2, 6, 23, 0.65);
+    }
+
+    @keyframes frameShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 2px); }
+      40% { transform: translate(5px, -2px); }
+      60% { transform: translate(-4px, -1px); }
+      80% { transform: translate(4px, 1px); }
+    }
+    .shake-frame { animation: frameShake 0.28s ease-in-out; }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(270px) rotate(580deg) scale(0.8); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      animation: confettiFall 1.15s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes emojiBurst {
+      0% { transform: translate(-50%, -50%) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot)); opacity: 0; }
+    }
+    .emoji-particle {
+      position: absolute;
+      font-size: 22px;
+      animation: emojiBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: translate(-50%, -50%) scale(2.8) rotate(-22deg); opacity: 0; }
+      45% { transform: translate(-50%, -50%) scale(0.92) rotate(-11deg); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(-12deg); opacity: 0.96; }
+    }
+    .stamp-slam {
+      animation: stampSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rankStamp {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      55% { transform: scale(0.95) rotate(-5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-6deg); opacity: 1; }
+    }
+    .rank-stamp {
+      animation: rankStamp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes n2Flow {
+      0% { stroke-dashoffset: 24; }
+      100% { stroke-dashoffset: 0; }
+    }
+    .n2-flow-line {
+      stroke-dasharray: 6 6;
+      animation: n2Flow 0.7s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-fan {
+      animation: spinSlow 0.85s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes compressVib {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.2px, 0.8px); }
+      75% { transform: translate(1.2px, -0.8px); }
+    }
+    .compressor-vib { animation: compressVib 0.14s linear infinite; }
+
+    @keyframes bobVan {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.8px); }
+    }
+    .van-bob { animation: bobVan 0.38s ease-in-out infinite; }
+
+    @keyframes pickupBounce {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.06); }
+    }
+    .pickup-bounce { animation: pickupBounce 0.9s ease-in-out infinite; }
+
+    .task-scroll::-webkit-scrollbar { width: 5px; }
+    .task-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    .sig-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-frame" id="appFrame">
+    <!-- TOP JMI HEADER -->
+    <header class="bg-gradient-to-r from-blue-950 via-blue-900 to-blue-800 text-white px-3.5 py-2 shadow-md z-20 shrink-0 border-b-2 border-red-600" style="padding-top: max(0.5rem, env(safe-area-inset-top));">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Mini JMI Van Badge SVG (White body, Red stripe, Navy JMI letters) -->
+          <div class="bg-slate-100 rounded-lg p-1 shadow-sm flex items-center justify-center w-11 h-7 border border-slate-300 shrink-0">
+            <svg viewBox="0 0 64 36" class="w-full h-full">
+              <rect x="3" y="9" width="42" height="19" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+              <path d="M45 13 L56 13 L61 21 L61 28 L45 28 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+              <rect x="47" y="15" width="9" height="6" rx="1" fill="#93c5fd"/>
+              <rect x="3" y="21" width="58" height="3.5" fill="#dc2626"/>
+              <circle cx="15" cy="29" r="5" fill="#0f172a"/>
+              <circle cx="15" cy="29" r="2.2" fill="#cbd5e1"/>
+              <circle cx="50" cy="29" r="5" fill="#0f172a"/>
+              <circle cx="50" cy="29" r="2.2" fill="#cbd5e1"/>
+              <text x="9" y="19" font-family="Inter, sans-serif" font-weight="900" font-size="9.5" fill="#1e3a8a">JMI</text>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[9px] font-bold tracking-wider text-amber-300 uppercase leading-none" id="modeBadge">MONDAY SHIFT</div>
+            <div class="text-sm font-extrabold leading-tight flex items-center gap-1.5">
+              <span class="truncate">Shaun Clark</span>
+              <span class="text-[10px] bg-blue-950/70 border border-blue-400/40 px-1.5 py-0.5 rounded font-semibold shrink-0" id="clockDisplay">7:00 AM</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="text-right mr-0.5">
+            <div class="text-[9px] text-blue-200 font-semibold uppercase leading-none flex items-center justify-end gap-1">
+              <span>Score</span>
+              <span id="comboPill" class="hidden bg-amber-400 text-blue-950 font-black px-1 rounded text-[9px]">x2</span>
+            </div>
+            <div class="text-base font-black text-amber-300 leading-tight" id="scoreDisplay">0</div>
+          </div>
+          <button id="pauseToggleBtn" type="button" class="w-8 h-8 rounded-full bg-blue-950/60 hover:bg-blue-950 border border-blue-400/30 flex items-center justify-center text-sm transition active:scale-95" title="Pause Shift">
+            ⏸️
+          </button>
+          <button id="soundToggleBtn" type="button" class="w-8 h-8 rounded-full bg-blue-950/60 hover:bg-blue-950 border border-blue-400/30 flex items-center justify-center text-sm transition active:scale-95" title="Toggle Sound">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <!-- METERS -->
+      <div class="grid grid-cols-2 gap-2.5 mt-1.5">
+        <div>
+          <div class="flex justify-between text-[10px] font-bold mb-0.5">
+            <span class="text-emerald-200">⚡ Energy</span>
+            <span id="energyText">100%</span>
+          </div>
+          <div class="w-full h-2 bg-blue-950/80 rounded-full overflow-hidden border border-white/15">
+            <div id="energyBar" class="h-full bg-gradient-to-r from-emerald-400 to-lime-300 transition-all duration-300" style="width: 100%"></div>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-[10px] font-bold mb-0.5">
+            <span class="text-rose-200">🔥 Stress</span>
+            <span id="stressText">10%</span>
+          </div>
+          <div class="w-full h-2 bg-blue-950/80 rounded-full overflow-hidden border border-white/15">
+            <div id="stressBar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 relative overflow-hidden flex flex-col">
+      <!-- Floating feedback, emojis & confetti layer -->
+      <div id="fxLayer" class="absolute inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+      <!-- ========== 1. TITLE SCREEN ========== -->
+      <section id="titleScreen" class="absolute inset-0 bg-gradient-to-b from-slate-50 via-blue-50 to-slate-200 z-40 flex flex-col items-center justify-between p-5 text-center overflow-y-auto" style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(1rem, env(safe-area-inset-bottom));">
+        <div class="w-full flex items-center justify-center gap-2 pt-0.5">
+          <span class="inline-block bg-amber-400 text-blue-950 text-[11px] font-black px-3 py-1 rounded-full tracking-wider uppercase shadow-sm border border-amber-500">
+            🐔 Cheap Chicken Monday Edition
+          </span>
+        </div>
+
+        <div class="flex flex-col items-center gap-2.5 my-auto py-1">
+          <!-- Big JMI Service Van SVG + Canonical Shaun Clark Character (NO Pride flag) -->
+          <div class="w-72 drop-shadow-xl flex items-end justify-center gap-1">
+            <!-- Shaun Clark Standing SVG -->
+            <svg viewBox="0 0 80 112" class="w-[4.5rem] h-auto shrink-0 -mr-2 z-10" aria-label="Shaun Clark">
+              <ellipse cx="40" cy="105" rx="22" ry="4.5" fill="#94a3b8" opacity="0.6"/>
+              <!-- Black Backpack -->
+              <rect x="13" y="45" width="17" height="33" rx="6" fill="#1f222e" stroke="#14131c" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="11" y="61" width="10" height="14" rx="3" fill="#2d3242" stroke="#14131c" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Legs & Boots -->
+              <rect x="27" y="74" width="12" height="22" rx="4" fill="#2b5f9e" stroke="#14131c" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="25" y="94" width="17" height="8.5" rx="3" fill="#26232a" stroke="#14131c" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="42" y="74" width="12" height="22" rx="4" fill="#3a78bf" stroke="#14131c" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="41" y="94" width="18" height="8.5" rx="3" fill="#342f38" stroke="#14131c" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Charcoal Hoodie -->
+              <rect x="24" y="42" width="32" height="35" rx="7" fill="#484f5c" stroke="#14131c" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Neon Hi-Vis Vest -->
+              <rect x="26" y="43" width="29" height="32" rx="5" fill="#d7ff1f" stroke="#14131c" stroke-width="2.6" stroke-linejoin="round"/>
+              <rect x="27" y="62" width="27" height="5.5" fill="#e7edf2" stroke="#14131c" stroke-width="2"/>
+              <circle cx="46" cy="57" r="3" fill="rgba(20, 145, 72, 0.55)"/>
+              <line x1="33" y1="43" x2="36" y2="75" stroke="#14131c" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="28" cy="42" rx="9" ry="5.5" fill="#3f4552" stroke="#14131c" stroke-width="2.5" transform="rotate(-18 28 42)"/>
+              <!-- Sleeve, Patch, Hand & Wrench -->
+              <g transform="translate(50 51) rotate(-22)">
+                <rect x="-4" y="-5" width="18" height="11" rx="4" fill="#4f5766" stroke="#14131c" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="2" y="-1.5" width="5" height="5" fill="#8b5d3b"/>
+                <circle cx="15" cy="0.5" r="5" fill="#f2c1a2" stroke="#14131c" stroke-width="2.4"/>
+              </g>
+              <text x="58" y="49" font-size="14" transform="rotate(-15 62 44)">🔧</text>
+              <!-- Head -->
+              <circle cx="30" cy="31" r="3.6" fill="#f5c7aa" stroke="#14131c" stroke-width="2.4"/>
+              <ellipse cx="41" cy="30" rx="13" ry="13.2" fill="#f5c7aa" stroke="#14131c" stroke-width="2.8"/>
+              <circle cx="46" cy="29" r="2.2" fill="#14131c"/>
+              <circle cx="39.5" cy="29" r="1.8" fill="#14131c"/>
+              <line x1="42.5" y1="24" x2="50" y2="26" stroke="#14131c" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="45.5" cy="36" rx="3.8" ry="2.6" fill="#7a2525"/>
+              <!-- Yellow Sticker Hard Hat -->
+              <rect x="26" y="25" width="14" height="4.5" fill="#25262e" stroke="#14131c" stroke-width="2"/>
+              <path d="M24 26 A16 15.5 0 0 1 56 26 L63 26.5 Q63 29.5 55 28.5 L23 27.5 Z" fill="#f7cf2c" stroke="#14131c" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="42" cy="16" rx="8" ry="2.8" fill="rgba(255,255,255,0.45)" transform="rotate(-8 42 16)"/>
+              <ellipse cx="33" cy="21" rx="5.2" ry="3.8" fill="#243154" transform="rotate(-6 33 21)"/>
+              <text x="33" y="23.2" font-family="Arial Black, Inter, sans-serif" font-weight="900" font-size="6.4" fill="#ffffff" text-anchor="middle">A</text>
+              <circle cx="43" cy="13.5" r="3.4" fill="#e03131"/>
+              <ellipse cx="47.5" cy="20.5" rx="4.2" ry="2.5" fill="#f09f3e" transform="rotate(6 47.5 20.5)"/>
+              <circle cx="38" cy="14.8" r="2.3" fill="#4098f0"/>
+            </svg>
+            <!-- White JMI Van -->
+            <svg viewBox="0 0 260 120" class="w-56 h-auto">
+              <ellipse cx="130" cy="108" rx="108" ry="8" fill="#cbd5e1"/>
+              <rect x="20" y="24" width="160" height="72" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+              <path d="M180 38 L220 38 L238 66 L238 96 L180 96 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+              <rect x="34" y="16" width="130" height="5" rx="2" fill="#475569"/>
+              <rect x="44" y="20" width="6" height="6" fill="#334155"/>
+              <rect x="144" y="20" width="6" height="6" fill="#334155"/>
+              <rect x="48" y="12" width="102" height="4" rx="1" fill="#f59e0b"/>
+              <path d="M186 44 L214 44 L228 65 L186 65 Z" fill="#93c5fd" stroke="#64748b" stroke-width="1"/>
+              <rect x="20" y="68" width="218" height="10" fill="#dc2626"/>
+              <rect x="20" y="78" width="218" height="3" fill="#1e3a8a"/>
+              <text x="42" y="57" font-family="Inter, sans-serif" font-weight="900" font-size="28" fill="#1e3a8a" letter-spacing="2">JMI</text>
+              <text x="102" y="54" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#1e3a8a">HVAC &amp;</text>
+              <text x="102" y="64" font-family="Inter, sans-serif" font-weight="800" font-size="11" fill="#dc2626">SERVICE</text>
+              <rect x="232" y="72" width="8" height="10" rx="2" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+              <circle cx="64" cy="96" r="16" fill="#0f172a"/>
+              <circle cx="64" cy="96" r="8" fill="#cbd5e1"/>
+              <circle cx="64" cy="96" r="3" fill="#475569"/>
+              <circle cx="200" cy="96" r="16" fill="#0f172a"/>
+              <circle cx="200" cy="96" r="8" fill="#cbd5e1"/>
+              <circle cx="200" cy="96" r="3" fill="#475569"/>
+            </svg>
+          </div>
+
+          <h1 class="text-3xl font-black text-blue-950 tracking-tight leading-none">
+            Shaun Clark:
+            <span class="block text-red-600 mt-0.5">JMI Shift</span>
+          </h1>
+          <p class="text-xs text-slate-600 font-medium max-w-[300px] leading-relaxed">
+            6 tactile HVAC mini-games, live combos, Cari/Mike/Shane calls, rush tickets, apples &amp; Cheap Chicken Monday!
+          </p>
+
+          <!-- Career Stats Card -->
+          <div class="w-full max-w-[320px] grid grid-cols-4 gap-1.5 bg-white/90 border border-slate-200 rounded-2xl p-2 shadow-sm text-center">
+            <div>
+              <div class="text-[9px] font-bold text-slate-400 uppercase">Best</div>
+              <div class="text-xs font-black text-blue-900" id="statBestScore">0</div>
+            </div>
+            <div>
+              <div class="text-[9px] font-bold text-slate-400 uppercase">Shifts</div>
+              <div class="text-xs font-black text-emerald-700" id="statShifts">0</div>
+            </div>
+            <div>
+              <div class="text-[9px] font-bold text-slate-400 uppercase">Jobs</div>
+              <div class="text-xs font-black text-slate-800" id="statTotalJobs">0</div>
+            </div>
+            <div>
+              <div class="text-[9px] font-bold text-amber-600 uppercase">Chicken</div>
+              <div class="text-xs font-black text-amber-700" id="statTotalChicken">0</div>
+            </div>
+          </div>
+
+          <!-- Shift Mode Selector -->
+          <div class="w-full max-w-[320px] grid grid-cols-2 gap-2">
+            <button type="button" id="modeStandardBtn" class="py-2.5 px-2 rounded-xl border-2 border-blue-800 bg-blue-900 text-white font-extrabold text-xs shadow-sm transition active:scale-95">
+              ☀️ Standard Monday
+              <span class="block text-[9px] font-semibold text-blue-200">Classic pace (1x)</span>
+            </button>
+            <button type="button" id="modeRushBtn" class="py-2.5 px-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-xs shadow-sm transition active:scale-95">
+              🔥 Friday Rush
+              <span class="block text-[9px] font-semibold text-rose-600">Faster &amp; wilder (1.25x)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full flex flex-col gap-1.5">
+          <button id="startBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-900 to-blue-700 hover:from-blue-800 hover:to-blue-600 text-white font-black text-lg shadow-lg shadow-blue-900/30 active:scale-[0.98] transition border-b-4 border-red-600">
+            START SHIFT (7:00 AM)
+          </button>
+          <button id="installAppBtn" type="button" class="w-full py-2 rounded-xl bg-white/85 hover:bg-white text-blue-900 font-extrabold text-xs border border-blue-200 shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+            <span>📲</span>
+            <span>Install App on Phone</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== 2. LIVE DASHBOARD / QUEUE ========== -->
+      <section id="dashboardScreen" class="flex-1 flex flex-col p-2.5 gap-2 overflow-hidden bg-slate-100 relative" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
+        <!-- Live Animated Town / Route Scene -->
+        <div class="relative rounded-2xl overflow-hidden shadow-sm border border-slate-300 shrink-0 h-[76px]" id="routeBanner">
+          <svg id="routeSvg" viewBox="0 0 380 80" class="w-full h-full block" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop id="skyTop" offset="0%" stop-color="#60a5fa"/>
+                <stop id="skyBot" offset="100%" stop-color="#fde68a"/>
+              </linearGradient>
+            </defs>
+            <rect width="380" height="80" fill="url(#skyGrad)"/>
+            <!-- Sun / Moon -->
+            <circle id="routeSun" cx="65" cy="36" r="11" fill="#fef08a" opacity="0.95"/>
+            <!-- Clouds -->
+            <g id="routeClouds" fill="#ffffff" opacity="0.85">
+              <ellipse cx="90" cy="18" rx="18" ry="6"/>
+              <ellipse cx="102" cy="16" rx="12" ry="6"/>
+              <ellipse cx="265" cy="22" rx="22" ry="6.5"/>
+              <ellipse cx="280" cy="19" rx="13" ry="6"/>
+            </g>
+            <!-- Distant Town & Trees -->
+            <g id="routeScenery">
+              <rect x="20" y="34" width="26" height="26" fill="#475569"/>
+              <rect x="25" y="39" width="5" height="5" fill="#fde68a" opacity="0.7"/>
+              <rect x="35" y="39" width="5" height="5" fill="#fde68a" opacity="0.7"/>
+              <polygon points="75,60 85,34 95,60" fill="#166534"/>
+              <polygon points="108,60 116,40 124,60" fill="#15803d"/>
+              <rect x="160" y="30" width="38" height="30" fill="#64748b"/>
+              <rect x="166" y="35" width="7" height="6" fill="#bae6fd" opacity="0.8"/>
+              <rect x="178" y="35" width="7" height="6" fill="#bae6fd" opacity="0.8"/>
+              <polygon points="235,60 247,30 259,60" fill="#166534"/>
+              <rect x="295" y="37" width="32" height="23" fill="#475569"/>
+              <!-- Stop Sign -->
+              <rect x="349" y="42" width="2.5" height="18" fill="#64748b"/>
+              <polygon points="347,35 353.5,35 356,37.5 356,42 353.5,44.5 347,44.5 344.5,42 344.5,37.5" fill="#dc2626" stroke="#ffffff" stroke-width="0.9"/>
+            </g>
+            <!-- Asphalt Road -->
+            <rect x="0" y="58" width="380" height="22" fill="#1e293b"/>
+            <line id="roadLines" x1="0" y1="69" x2="380" y2="69" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="16 14"/>
+            <!-- Exhaust puffs -->
+            <g id="vanExhaust"></g>
+            <!-- Shaun's Cruising White JMI Van -->
+            <g id="routeVan" transform="translate(36, 29)">
+              <g class="van-bob">
+                <rect x="0" y="8" width="46" height="21" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+                <path d="M46 12 L58 12 L64 21 L64 29 L46 29 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/>
+                <!-- Ladder -->
+                <rect x="6" y="4" width="30" height="3" rx="1" fill="#f59e0b"/>
+                <!-- Windshield -->
+                <path d="M48 14 L56 14 L60 20 L48 20 Z" fill="#93c5fd"/>
+                <!-- Red stripe + Navy trim -->
+                <rect x="0" y="21.5" width="64" height="4" fill="#dc2626"/>
+                <rect x="0" y="25.5" width="64" height="1.6" fill="#1e3a8a"/>
+                <!-- Navy JMI -->
+                <text x="8" y="19" font-family="Inter, sans-serif" font-weight="900" font-size="10.5" fill="#1e3a8a">JMI</text>
+                <!-- Headlight glow -->
+                <polygon points="64,22 92,16 92,30 64,27" fill="#fef08a" opacity="0.26"/>
+              </g>
+              <circle cx="14" cy="30" r="5.5" fill="#0f172a"/>
+              <circle cx="14" cy="30" r="2.3" fill="#cbd5e1"/>
+              <circle cx="51" cy="30" r="5.5" fill="#0f172a"/>
+              <circle cx="51" cy="30" r="2.3" fill="#cbd5e1"/>
+            </g>
+          </svg>
+          <!-- Floating Reflex Pickup (Apple / Iced Coffee) -->
+          <div id="reflexPickupHost" class="absolute right-2.5 top-2 z-10"></div>
+        </div>
+
+        <!-- Quick status strip + Combo bar -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 flex flex-col gap-1.5 shrink-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 animate-pulse"></span>
+              <div class="text-xs font-bold text-slate-700 truncate" id="statusTicker">Van stocked &amp; ready. Dispatch active!</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="lunchBreakBtn" type="button" class="hidden px-2.5 py-1 rounded-xl bg-amber-400 hover:bg-amber-300 text-blue-950 font-extrabold text-[11px] shadow-sm active:scale-95 transition border border-amber-500">
+                🍗 Lunch!
+              </button>
+              <div class="text-[11px] font-bold bg-blue-50 text-blue-900 px-2 py-0.5 rounded-lg border border-blue-200">
+                <span id="jobsCountDisplay">0</span> fixed
+              </div>
+            </div>
+          </div>
+          <!-- Decaying Combo Streak Bar -->
+          <div id="comboBarWrap" class="hidden flex items-center gap-2">
+            <span class="text-[10px] font-black text-amber-600 uppercase shrink-0" id="comboBarLabel">🔥 x2 Streak!</span>
+            <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="comboBarFill" class="h-full bg-gradient-to-r from-amber-400 to-orange-500 transition-all duration-150" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Reward Drop Banner -->
+        <div id="rewardDropContainer" class="hidden shrink-0"></div>
+
+        <!-- Active Task Queue Header -->
+        <div class="flex items-center justify-between px-1 shrink-0">
+          <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Work Queue &amp; Urgent Alerts</h2>
+          <span class="text-[11px] font-bold text-slate-600" id="queueCountBadge">0 Active</span>
+        </div>
+
+        <!-- Task Cards List -->
+        <div id="taskQueue" class="flex-1 overflow-y-auto task-scroll flex flex-col gap-2 pb-1.5 pr-0.5"></div>
+
+        <!-- Bottom quick stats bar -->
+        <div class="grid grid-cols-3 gap-2 shrink-0">
+          <div class="bg-white rounded-xl py-1 px-2 text-center border border-slate-200 shadow-sm">
+            <div class="text-[9px] font-bold text-slate-400 uppercase">Calls</div>
+            <div class="text-sm font-black text-blue-900 leading-tight" id="miniCalls">0</div>
+          </div>
+          <div class="bg-white rounded-xl py-1 px-2 text-center border border-slate-200 shadow-sm">
+            <div class="text-[9px] font-bold text-slate-400 uppercase">Apples</div>
+            <div class="text-sm font-black text-rose-600 leading-tight" id="miniApples">0</div>
+          </div>
+          <div class="bg-amber-50 rounded-xl py-1 px-2 text-center border border-amber-200 shadow-sm">
+            <div class="text-[9px] font-bold text-amber-700 uppercase">Chicken</div>
+            <div class="text-sm font-black text-amber-900 leading-tight" id="miniChicken">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. MINI-GAME MODAL OVERLAY ========== -->
+      <div id="miniGameModal" class="hidden absolute inset-0 bg-slate-900/75 backdrop-blur-[2px] z-30 flex items-center justify-center p-2.5">
+        <div class="bg-white w-full rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[96%]">
+          <div class="bg-blue-900 text-white px-4 py-2.5 flex items-center justify-between shrink-0 border-b-2 border-red-600">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="mgIcon" class="text-xl">🛠️</span>
+              <h3 id="mgTitle" class="font-extrabold text-sm truncate">Task</h3>
+              <span id="mgRushBadge" class="hidden text-[9px] font-black uppercase bg-amber-400 text-blue-950 px-1.5 py-0.5 rounded shrink-0">2x Rush</span>
+            </div>
+            <button id="closeMgBtn" type="button" class="text-blue-100 hover:text-white text-xs font-bold bg-blue-950/70 px-2.5 py-1 rounded-lg border border-blue-400/30 active:scale-95">
+              Back
+            </button>
+          </div>
+
+          <!-- Canonical Shaun Clark Working Character Banner (NO Pride flag) -->
+          <div id="shaunWorkerBanner" class="bg-slate-50 border-b border-slate-200 px-3 py-1.5 flex items-center gap-3 shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-blue-100 border border-blue-200 flex items-center justify-center shrink-0 overflow-hidden">
+              <svg viewBox="0 0 64 64" class="w-10 h-10" aria-label="Shaun Clark working">
+                <rect x="6" y="42" width="12" height="20" rx="4" fill="#1f222e" stroke="#14131c" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M13 62 L16 44 C16 41.5, 46 41.5, 46 44 L49 62 Z" fill="#484f5c" stroke="#14131c" stroke-width="2.4" stroke-linejoin="round"/>
+                <rect x="14.5" y="51" width="4.5" height="4.5" fill="#8b5d3b"/>
+                <path d="M18 62 L20 43.5 L42 43.5 L44 62 Z" fill="#d7ff1f" stroke="#14131c" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="19" y="53.5" width="24" height="4.2" fill="#e7edf2" stroke="#14131c" stroke-width="1.6"/>
+                <circle cx="36" cy="49.5" r="2.2" fill="rgba(20, 145, 72, 0.55)"/>
+                <line x1="25" y1="43.5" x2="27" y2="62" stroke="#14131c" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="20" cy="43" rx="6.5" ry="3.8" fill="#3f4552" stroke="#14131c" stroke-width="2" transform="rotate(-14 20 43)"/>
+                <circle cx="19" cy="31" r="3" fill="#f5c7aa" stroke="#14131c" stroke-width="2"/>
+                <ellipse cx="30" cy="30" rx="11.5" ry="11.5" fill="#f5c7aa" stroke="#14131c" stroke-width="2.4"/>
+                <circle cx="27" cy="29.5" r="1.5" fill="#14131c"/>
+                <circle cx="34.5" cy="29.5" r="1.8" fill="#14131c"/>
+                <line x1="31" y1="25" x2="38" y2="26.8" stroke="#14131c" stroke-width="1.9" stroke-linecap="round"/>
+                <ellipse cx="32.5" cy="35.5" rx="3.4" ry="2.2" fill="#7a2525"/>
+                <rect x="17" y="25.5" width="12" height="4" fill="#25262e" stroke="#14131c" stroke-width="1.8"/>
+                <path d="M15 26 A14.5 14 0 0 1 44 26 L50 26.5 Q50 29 43 28 L14 27.2 Z" fill="#f7cf2c" stroke="#14131c" stroke-width="2.3" stroke-linejoin="round"/>
+                <ellipse cx="31" cy="17" rx="7" ry="2.4" fill="rgba(255,255,255,0.45)" transform="rotate(-8 31 17)"/>
+                <ellipse cx="22.5" cy="21.5" rx="4.6" ry="3.4" fill="#243154" transform="rotate(-6 22.5 21.5)"/>
+                <text x="22.5" y="23.6" font-family="Arial Black, Inter, sans-serif" font-weight="900" font-size="5.8" fill="#ffffff" text-anchor="middle">A</text>
+                <circle cx="32" cy="14.5" r="3" fill="#e03131"/>
+                <ellipse cx="36.5" cy="21" rx="3.7" ry="2.2" fill="#f09f3e" transform="rotate(6 36.5 21)"/>
+                <circle cx="27.5" cy="15.8" r="2" fill="#4098f0"/>
+                <text id="shaunToolIcon" x="41" y="55" font-size="16">🔧</text>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[10px] font-black text-blue-950 uppercase tracking-wide">Shaun Clark on the job</div>
+              <div class="text-xs text-slate-600 font-semibold truncate" id="shaunWorkerCaption">Dialing it in for JMI...</div>
+            </div>
+          </div>
+
+          <div id="mgBody" class="p-3.5 overflow-y-auto flex-1 relative"></div>
+        </div>
+      </div>
+
+      <!-- ========== 4. INCOMING PHONE CALL OVERLAY ========== -->
+      <div id="callModal" class="hidden absolute inset-0 bg-slate-950/95 text-white z-40 flex flex-col items-center justify-between p-6 text-center">
+        <div class="pt-4">
+          <div class="text-xs uppercase tracking-[0.2em] text-emerald-400 font-bold mb-1">Incoming Call • JMI Work Cell</div>
+          <div class="text-[11px] text-slate-400">Mobile</div>
+        </div>
+
+        <div class="flex flex-col items-center gap-4 animate-ring" id="callRingAvatarWrap">
+          <div id="callAvatar" class="w-28 h-28 rounded-full bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center text-5xl shadow-2xl border-4 border-white/20">
+            📞
+          </div>
+          <div>
+            <div id="callerName" class="text-3xl font-black tracking-tight">Mike</div>
+            <div id="callerTag" class="text-sm text-amber-300 font-semibold mt-1">Foreman</div>
+          </div>
+        </div>
+
+        <div id="callActionsInitial" class="w-full grid grid-cols-2 gap-4 pb-6">
+          <button id="ignoreCallBtn" type="button" class="flex flex-col items-center gap-2 py-4 rounded-2xl bg-rose-600/90 hover:bg-rose-500 active:scale-95 transition font-bold text-sm shadow-lg">
+            <span class="text-2xl">📵</span>
+            <span>Send to VM</span>
+          </button>
+          <button id="answerCallBtn" type="button" class="flex flex-col items-center gap-2 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 transition font-bold text-sm text-slate-950 shadow-lg">
+            <span class="text-2xl">📲</span>
+            <span>Answer</span>
+          </button>
+        </div>
+
+        <div id="callDialogueBox" class="hidden w-full bg-slate-900 border border-slate-700 rounded-2xl p-4 text-left mb-4">
+          <p id="callMessage" class="text-sm text-slate-100 leading-relaxed font-medium mb-3"></p>
+          <div id="callChoices" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+
+      <!-- ========== 5. PAUSE OVERLAY ========== -->
+      <div id="pauseModal" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-sm text-white z-40 flex flex-col items-center justify-center p-6 text-center gap-4">
+        <div class="text-5xl">☕</div>
+        <h2 class="text-2xl font-black tracking-tight">Shift Paused</h2>
+        <p class="text-xs text-slate-300 max-w-[240px]">Clock, stress, and calls are frozen. Take a breather, Shaun.</p>
+        <div class="w-full max-w-[240px] flex flex-col gap-2.5 mt-2">
+          <button id="resumeBtn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-lg active:scale-95 transition">
+            ▶ Resume Shift
+          </button>
+          <button id="quitToTitleBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-600 active:scale-95 transition">
+            Back to Title Screen
+          </button>
+        </div>
+      </div>
+
+      <!-- ========== 6. GAME OVER / END OF SHIFT ========== -->
+      <section id="endScreen" class="hidden absolute inset-0 bg-gradient-to-b from-blue-950 via-slate-900 to-slate-950 text-white z-50 flex flex-col items-center justify-between p-6 text-center overflow-y-auto">
+        <div class="pt-2">
+          <div id="endBadge" class="inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-400 text-slate-950">
+            Shift Complete!
+          </div>
+          <h2 id="endTitle" class="text-3xl font-black mt-2.5">4:30 PM — Clocked Out</h2>
+          <p id="endSubtitle" class="text-sm text-slate-300 mt-1">Solid day out in the JMI van, Shaun.</p>
+        </div>
+
+        <div class="w-full bg-white/10 backdrop-blur border border-white/15 rounded-3xl p-4 grid grid-cols-2 gap-2.5 my-auto relative">
+          <!-- Rank Stamp -->
+          <div id="endRankStamp" class="absolute -top-4 -right-2 bg-amber-400 text-blue-950 border-2 border-white px-3 py-1 rounded-xl font-black text-xs uppercase shadow-lg rank-stamp">
+            Journeyman
+          </div>
+
+          <div class="col-span-2 bg-amber-400/20 border border-amber-300/40 rounded-2xl p-3">
+            <div class="text-xs font-bold text-amber-200 uppercase">Final Score <span id="endNewBest" class="hidden ml-1 bg-emerald-400 text-slate-950 px-1.5 py-0.5 rounded text-[10px]">NEW BEST!</span></div>
+            <div class="text-4xl font-black text-amber-300" id="endScore">0</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <div class="text-[11px] text-slate-300 font-semibold">Jobs Fixed</div>
+            <div class="text-2xl font-black text-white" id="endJobs">0</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <div class="text-[11px] text-slate-300 font-semibold">Best Streak</div>
+            <div class="text-2xl font-black text-amber-300" id="endBestStreak">x1</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <div class="text-[11px] text-slate-300 font-semibold">Calls Answered</div>
+            <div class="text-2xl font-black text-emerald-300" id="endCalls">0</div>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <div class="text-[11px] text-slate-300 font-semibold">Apples / Chicken</div>
+            <div class="text-xl font-black text-rose-300"><span id="endApples">0</span> / <span id="endChicken" class="text-amber-300">0</span></div>
+          </div>
+        </div>
+
+        <button id="playAgainBtn" type="button" class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-blue-950 font-black text-lg shadow-lg active:scale-[0.98] transition border-b-4 border-amber-700">
+          PLAY AGAIN
+        </button>
+      </section>
+      <!-- ========== 7. PWA INSTALL MODAL ========== -->
+      <div id="installModal" class="hidden absolute inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-5">
+        <div class="bg-white text-slate-900 w-full max-w-[320px] rounded-3xl p-5 shadow-2xl border border-slate-200 text-center flex flex-col gap-3">
+          <div class="text-4xl">📲</div>
+          <h3 class="text-lg font-black text-blue-950 leading-tight">Install JMI Shift</h3>
+          <p class="text-xs text-slate-600 leading-relaxed" id="installModalBody">
+            Add <strong>Shaun Clark: JMI Shift</strong> to your home screen so it launches fullscreen like a real app and works offline!
+          </p>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-left text-xs text-slate-700 flex flex-col gap-2">
+            <div><strong class="text-blue-900">iPhone (Safari):</strong> Tap <strong>Share</strong> (square with arrow) → <strong>Add to Home Screen</strong>.</div>
+            <div><strong class="text-emerald-700">Android (Chrome):</strong> Tap <strong>⋮ Menu</strong> → <strong>Install app</strong> / <strong>Add to Home screen</strong>.</div>
+          </div>
+          <button id="closeInstallModalBtn" type="button" class="w-full py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white font-black text-sm active:scale-95 transition">
+            Got It
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // =========================================================================
+      // 1. PERSISTENT STATS (localStorage, sandbox-safe)
+      // =========================================================================
+      const STATS_KEY = 'shaun_clark_jmi_shift_stats_v2';
+      let career = { bestScore: 0, shifts: 0, totalJobs: 0, totalChicken: 0 };
+
+      function loadCareer() {
+        try {
+          const raw = localStorage.getItem(STATS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            career = {
+              bestScore: Number(parsed.bestScore) || 0,
+              shifts: Number(parsed.shifts) || 0,
+              totalJobs: Number(parsed.totalJobs) || 0,
+              totalChicken: Number(parsed.totalChicken) || 0
+            };
+          }
+        } catch (e) {}
+        renderCareerUI();
+      }
+
+      function saveCareer() {
+        try {
+          localStorage.setItem(STATS_KEY, JSON.stringify(career));
+        } catch (e) {}
+        renderCareerUI();
+      }
+
+      function renderCareerUI() {
+        document.getElementById('statBestScore').textContent = career.bestScore;
+        document.getElementById('statShifts').textContent = career.shifts;
+        document.getElementById('statTotalJobs').textContent = career.totalJobs;
+        document.getElementById('statTotalChicken').textContent = career.totalChicken;
+      }
+
+      // =========================================================================
+      // 2. SAFE WEB AUDIO API ENGINE & HAPTICS
+      // =========================================================================
+      let audioCtx = null;
+      let soundEnabled = true;
+
+      function initAudio() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (e) {}
+      }
+
+      function haptic(pattern = 20) {
+        try {
+          if (navigator && typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      function playTone(freq, duration = 0.12, type = 'sine', volume = 0.07, delay = 0) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+          gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + delay);
+          osc.stop(audioCtx.currentTime + delay + duration);
+        } catch (e) {}
+      }
+
+      function sfxEmail() { playTone(880, 0.09, 'sine', 0.06); playTone(1174, 0.13, 'sine', 0.06, 0.08); }
+      function sfxComboSuccess(combo = 1) {
+        const mult = 1 + Math.min(3, Math.max(0, combo - 1)) * 0.11;
+        playTone(523 * mult, 0.09, 'triangle', 0.085, 0);
+        playTone(659 * mult, 0.09, 'triangle', 0.085, 0.08);
+        playTone(784 * mult, 0.17, 'triangle', 0.095, 0.16);
+      }
+      function sfxError() { playTone(205, 0.16, 'sawtooth', 0.065); playTone(155, 0.21, 'sawtooth', 0.065, 0.11); }
+      function sfxWireSnap() { playTone(680, 0.05, 'square', 0.045); }
+      function sfxBreakerClunk(big = false) {
+        if (big) {
+          playTone(130, 0.12, 'square', 0.09, 0);
+          playTone(95, 0.18, 'triangle', 0.1, 0.04);
+          playTone(520, 0.14, 'sine', 0.06, 0.12);
+        } else {
+          playTone(320, 0.045, 'square', 0.055, 0);
+          playTone(180, 0.06, 'triangle', 0.05, 0.025);
+        }
+      }
+      function sfxStamp() {
+        playTone(140, 0.09, 'sawtooth', 0.08, 0);
+        playTone(92, 0.12, 'triangle', 0.09, 0.03);
+      }
+      function sfxRing() {
+        playTone(740, 0.11, 'sine', 0.065, 0);
+        playTone(987, 0.11, 'sine', 0.065, 0.13);
+      }
+      function sfxTorchHiss(intensity = 0.5) {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const bufferSize = Math.floor(audioCtx.sampleRate * 0.08);
+          const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * (0.3 + intensity * 0.6);
+          }
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 1100 + intensity * 1400;
+          filter.Q.value = 1.4;
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.02 + intensity * 0.035, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+          noise.start();
+        } catch (e) {}
+      }
+      function sfxChickenFanfare() {
+        playTone(523, 0.1, 'triangle', 0.09, 0);
+        playTone(659, 0.1, 'triangle', 0.09, 0.08);
+        playTone(784, 0.1, 'triangle', 0.09, 0.16);
+        playTone(1046, 0.3, 'triangle', 0.11, 0.24);
+      }
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+        if (soundEnabled) initAudio();
+      });
+
+      // =========================================================================
+      // 3. GAME CONSTANTS, MODE & CONTENT
+      // =========================================================================
+      const SHIFT_START_MIN = 7 * 60;      // 7:00 AM
+      const SHIFT_END_MIN = 16 * 60 + 30;  // 4:30 PM
+
+      let selectedMode = 'standard'; // 'standard' | 'rush'
+      let state = {};
+      let activeLoops = { braze: null, charge: null, ring: null, pickup: null };
+
+      const CATCHPHRASES = ["Not Bad!", "Shiet Johnson!", "Dialed In!", "Clutch!", "Clean Work!"];
+
+      const EMAIL_SCENARIOS = [
+        {
+          from: "chef@harborbistro.com",
+          subject: "Walk-in cooler creeping up!",
+          body: "Hey Shaun, our walk-in cooler is sitting at 44°F and dinner prep starts at 4. Please save our steaks!",
+          bestPriority: "High",
+          options: [
+            { text: "Dropping in right now—checking fan & charge.", best: true },
+            { text: "Just put ice bags in it overnight.", best: false },
+            { text: "Looks like you're serving soup!", best: false }
+          ]
+        },
+        {
+          from: "ops@pinecrestapartments.com",
+          subject: "Tenant locked chiller room",
+          body: "Shaun, maintenance went to lunch and locked the mechanical room. Do you have the spare key on the JMI van?",
+          bestPriority: "Normal",
+          options: [
+            { text: "Got the key ring! Heading over now.", best: true },
+            { text: "Tell them to kick the door open.", best: false },
+            { text: "Not my problem today.", best: false }
+          ]
+        },
+        {
+          from: "safety@jmi-hvac.com",
+          subject: "Reminder: Nitrogen purge logs",
+          body: "Quick note—please remember to log dry nitrogen purges on all copper line repairs for this week's audit.",
+          bestPriority: "Low",
+          options: [
+            { text: "Always logged on my daily report!", best: true },
+            { text: "Logs are for trees.", best: false },
+            { text: "I'll guess the numbers on Friday.", best: false }
+          ]
+        },
+        {
+          from: "billing@westsideclinic.org",
+          subject: "Warranty nameplate photo",
+          body: "Hi Shaun, can you snap a photo of the condenser nameplate on Unit 2 for our extended warranty claim?",
+          bestPriority: "Normal",
+          options: [
+            { text: "Sure thing, attaching nameplate photo.", best: true },
+            { text: "Just write down 'big grey box'.", best: false },
+            { text: "Warranty is overrated anyway.", best: false }
+          ]
+        },
+        {
+          from: "dispatch@jmi-hvac.com",
+          subject: "Compressor quote ASAP",
+          body: "Warehouse client wants a fast ballpark quote for a 5-ton rooftop compressor replacement before lunch.",
+          bestPriority: "Normal",
+          options: [
+            { text: "Confirmed. Sending load calc & quote shortly.", best: true },
+            { text: "Tell them $50 and a handshake.", best: false },
+            { text: "Ignore until tomorrow morning.", best: false }
+          ]
+        },
+        {
+          from: "frontdesk@riversidedental.com",
+          subject: "Rooftop unit loud noise",
+          body: "Reception desk hears a loud rattling above the waiting room. Sounds like a loose blower wheel.",
+          bestPriority: "High",
+          options: [
+            { text: "Shut off fan switch. I'll inspect ASAP.", best: true },
+            { text: "Just turn the music up louder.", best: false },
+            { text: "Probably ghosts, not HVAC.", best: false }
+          ]
+        },
+        {
+          from: "it@cascadebiosciences.com",
+          subject: "Server room hit 86°F!",
+          body: "Shaun, the mini-split in Server Room B shut down and the racks are throwing temp alarms. Help!",
+          bestPriority: "High",
+          options: [
+            { text: "On my way—checking condensate switch & breaker.", best: true },
+            { text: "Open a window and fan it with a clipboard.", best: false },
+            { text: "Computers love a good sauna.", best: false }
+          ]
+        },
+        {
+          from: "manager@oakstreetmarket.com",
+          subject: "Frozen evaporator coil",
+          body: "Our produce case is a solid block of ice and the deli fan stopped moving air. Can you come out today?",
+          bestPriority: "High",
+          options: [
+            { text: "Shutting into defrost mode—heading over ASAP.", best: true },
+            { text: "Chip it off with a butter knife.", best: false },
+            { text: "Free ice sculptures for shoppers!", best: false }
+          ]
+        },
+        {
+          from: "facilities@tacomasportscomplex.org",
+          subject: "Locker room smells smoky",
+          body: "Coaches noticed a burnt rubber smell from the air handler after startup. Sounds like a slipping belt.",
+          bestPriority: "High",
+          options: [
+            { text: "Kill power to the AHU. I'll inspect the belt & pulley.", best: true },
+            { text: "Spray some air freshener in the return.", best: false },
+            { text: "That's just championship spirit.", best: false }
+          ]
+        },
+        {
+          from: "owner@sunrisebakery.com",
+          subject: "Schedule spring PM visit",
+          body: "Hi Shaun, we'd love to get our two rooftop units booked for seasonal filter changes and coil cleaning.",
+          bestPriority: "Normal",
+          options: [
+            { text: "Adding you to next week's PM route!", best: true },
+            { text: "Just hose down the thermostat.", best: false },
+            { text: "We only fix things after they explode.", best: false }
+          ]
+        },
+        {
+          from: "accounting@jmi-hvac.com",
+          subject: "Invoice PO# needed",
+          body: "Hey Shaun, can you reply with the purchase order number from the harbor supply run for invoice #4821?",
+          bestPriority: "Normal",
+          options: [
+            { text: "Pulling the receipt from the van—sending PO shortly.", best: true },
+            { text: "Just bill it to 'Good Vibes LLC'.", best: false },
+            { text: "I threw the receipt out the window.", best: false }
+          ]
+        },
+        {
+          from: "property@cedarhillplaza.com",
+          subject: "Quote for zoning damper",
+          body: "Suite 204 wants a rough estimate to add a motorized damper so the conference room stops freezing.",
+          bestPriority: "Normal",
+          options: [
+            { text: "I'll measure the trunk duct and send a quote today.", best: true },
+            { text: "Stuff a hoodie in the supply vent.", best: false },
+            { text: "Tell them to wear parkas in July.", best: false }
+          ]
+        },
+        {
+          from: "coordinator@soundviewclinic.org",
+          subject: "Confirm roof hatch access",
+          body: "Just confirming you're still good for the 2 PM filter swap tomorrow—our front desk will unlock the hatch.",
+          bestPriority: "Normal",
+          options: [
+            { text: "Confirmed for 2 PM! I'll check in at reception.", best: true },
+            { text: "I'll just grapple-hook up the side.", best: false },
+            { text: "No promises, depends on traffic.", best: false }
+          ]
+        },
+        {
+          from: "fleet@jmi-hvac.com",
+          subject: "Monthly van oil reminder",
+          body: "Friendly reminder: your JMI van is due for a tire rotation and oil change sometime over the next two weeks.",
+          bestPriority: "Low",
+          options: [
+            { text: "Noted—I'll book a shop slot for Friday afternoon.", best: true },
+            { text: "If the engine light isn't blinking, it's fine.", best: false },
+            { text: "Can I just pour R-410A in the crankcase?", best: false }
+          ]
+        },
+        {
+          from: "warehouse@jmi-hvac.com",
+          subject: "New filter stock arrived",
+          body: "FYI team, we just stocked up on 20x25x2 pleated MERV-11 filters in bay 3 whenever you pass by the shop.",
+          bestPriority: "Low",
+          options: [
+            { text: "Thanks for the heads-up! I'll restock on my next stop.", best: true },
+            { text: "Filters are a conspiracy anyway.", best: false },
+            { text: "I prefer running units with cardboard.", best: false }
+          ]
+        },
+        {
+          from: "hr@jmi-hvac.com",
+          subject: "Boot allowance newsletter",
+          body: "Quarterly reminder: annual safety boot reimbursement forms are open until the end of the month!",
+          bestPriority: "Low",
+          options: [
+            { text: "Appreciate it! I'll submit my receipt before month-end.", best: true },
+            { text: "Can I expense flip-flops for rooftop jobs?", best: false },
+            { text: "Marking this as spam forever.", best: false }
+          ]
+        }
+      ];
+
+      const REPORT_ITEMS = [
+        { id: "r1", label: "Site address & arrival time logged" },
+        { id: "r2", label: "Model / Serial number recorded" },
+        { id: "r3", label: "Suction / Head pressures noted" },
+        { id: "r4", label: "Work performed & parts used listed" }
+      ];
+
+      const CALLERS = [
+        {
+          id: "cari",
+          name: "Cari",
+          role: "Girlfriend ❤️",
+          avatar: "💕",
+          bg: "from-rose-400 to-pink-600",
+          messages: [
+            "Hey babe! Just checking in—don't forget to actually eat today. I grabbed you a crisp apple for when you get home!",
+            "Busy Monday at JMI? You're crushing it out there. Love you! Grab some cheap chicken if you pass the store!",
+            "Just saw a white van with a red stripe pass by and thought of you! Hope Mike isn't piling on 5 rooftops at once.",
+            "Hey Shaun, what do you want for dinner tonight? I can pick up groceries on my way back!",
+            "Sending a quick mid-shift hug! Drink some water up on that roof, okay?",
+            "I packed an extra Honeycrisp apple in your bag—promise me you won't let it bruise under the manifold gauges!",
+            "Drive safe out there, babe! When will you be home?",
+            "Ooh, stop by the deli counter on your way home if they still have Cheap Chicken Monday drumsticks!",
+            "Wait—did you accidentally leave your lucky yellow hard hat stickers on the kitchen counter? Never mind, found the spare sheet!",
+            "Hope your inbox isn't burying you today. You're the best HVAC tech in the whole county!",
+            "Thinking about putting on a movie tonight—just survive Mike's Monday rush and hurry home!",
+            "Hey! Is it raining on your rooftop right now? Don't forget your charcoal hoodie stays dry-ish!",
+            "Quick vibe check: are you taking a real lunch break today or surviving on iced coffee and vibes?",
+            "Love you, Shaun! Even when you come home smelling like copper flux and fried chicken."
+          ],
+          choices: [
+            { label: "Aw thanks! Love you too 😘", stress: -22, energy: 16, pts: 110 },
+            { label: "Running nonstop, talk soon!", stress: -14, energy: 10, pts: 80 }
+          ]
+        },
+        {
+          id: "mike",
+          name: "Mike",
+          role: "Foreman 👷",
+          avatar: "👷",
+          bg: "from-amber-500 to-orange-700",
+          messages: [
+            "Shaun, need you on the rooftop unit ASAP—breaker keeps tripping and the client's pacing in the parking lot.",
+            "Quick check-in from the shop: how's the route looking? Stay on top of those daily job reports!",
+            "Hey, the dental office called saying you fixed that rattle in 20 minutes flat. Nice work, Shaun!",
+            "Before you head back, swing by the supply house and grab two rolls of foil tape.",
+            "Customer on Pinecrest just gave you a five-star shoutout for showing up right on time. Keep rolling!",
+            "Heads up: the bakery's condenser is kicking into high-head alarm—bump it right behind the cooler job.",
+            "Make sure you snap a clear nameplate photo before closing out that warranty ticket, alright?",
+            "Did you remember your dry nitrogen tank for that copper line repair? Audit team's watching this week!",
+            "Strong work clearing the morning dispatch queue early. Grab yourself a proper lunch break today!",
+            "If you swing by the shop, drop off the old blower motor in Bay 2 so we can scrap it.",
+            "New apprentice asked who sets the gold standard around JMI—I pointed straight at your route sheet.",
+            "The sports complex says the locker room's finally cool again. Whatever you dialed in worked like magic!",
+            "Quick reminder: sign off your daily report before 4:30 so billing doesn't chase us tomorrow morning.",
+            "I left a spare pack of 20x25 filters near your parking spot for the van—grab 'em if you're running low."
+          ],
+          choices: [
+            { label: "Copy that Mike, on it!", stress: -8, energy: -3, pts: 150 },
+            { label: "Finishing this unit, heading over!", stress: -5, energy: -1, pts: 120 }
+          ]
+        },
+        {
+          id: "shane",
+          name: "Shane",
+          role: "Co-Worker 🔧",
+          avatar: "😄",
+          bg: "from-sky-500 to-blue-700",
+          messages: [
+            "Yo Shaun! Did you grab my manifold gauges off the bench? Also, why is Monday already feeling like Friday?",
+            "Dude, I'm staring at a rat's nest of thermostat wires. Remind me—24V hot is ALWAYS Red, right?",
+            "Bro, this rooftop ladder is steep today! You already knock out your morning emails?",
+            "If I bring you an apple tomorrow, can you help me troubleshoot that walk-in freezer?",
+            "Okay be honest—did you hit the Cheap Chicken Monday deli yet or am I racing you there?",
+            "I just dropped my favorite 5/16 nut driver straight into a bush. Send thoughts and prayers.",
+            "Tell me why the client asked if we could 'just add a little Freon' to fix a tripped breaker!",
+            "Yo, my van AC is blowing warmer than my coffee. Ironic, right?",
+            "Bro, I just nailed a cherry-red braze on the first try. Feeling like a literal wizard right now!",
+            "Quick question: you put a blue dot sticker on my hard hat as a prank or was that Mike?",
+            "My clipboard flew off the tailgate in the wind—chased it half a block like a linebacker.",
+            "Meet me at the supply house coffee machine in 15? First iced coffee's on me!",
+            "Wait, did you see the guy on 5th trying to cool his porch with a box fan pointed AT the sun?",
+            "Whenever you're clocking out, honk the JMI van twice if you survived Monday with your sanity intact!"
+          ],
+          choices: [
+            { label: "Yep, R is 24V hot! Check your bag.", stress: -12, energy: 6, pts: 105 },
+            { label: "Haha hang in there man!", stress: -14, energy: 8, pts: 85 }
+          ]
+        }
+      ];
+
+      const TASK_TEMPLATES = [
+        { type: "email",   icon: "📧", title: "Work Email",           sub: "Tag, reply & stamp SENT",     color: "blue",   pts: 115, weight: 3 },
+        { type: "report",  icon: "📋", title: "Daily Job Report",     sub: "Checklist & sign for Mike",   color: "indigo", pts: 130, weight: 2 },
+        { type: "charge",  icon: "🧊", title: "Refrigerant Charging", sub: "Analog R-410A manifold dial", color: "cyan",   pts: 185, weight: 3 },
+        { type: "wiring",  icon: "⚡", title: "Thermostat Wiring",    sub: "Connect curved 24V wires",    color: "amber",  pts: 170, weight: 3 },
+        { type: "breaker", icon: "🔌", title: "Breaker Reset",        sub: "Flip tripped rooftop panel",  color: "slate",  pts: 165, weight: 2 },
+        { type: "braze",   icon: "🔥", title: "Copper Pipe Brazing",  sub: "Torch, sparks & N₂ purge",    color: "orange", pts: 225, weight: 2 }
+      ];
+
+      const WORKER_META = {
+        email:   { tool: '📱', cap: 'Replying to clients from the JMI van...' },
+        report:  { tool: '📋', cap: 'Signing off the daily job report...' },
+        charge:  { tool: '🧰', cap: 'Watching the R-410A manifold needle...' },
+        wiring:  { tool: '🔧', cap: 'Routing 24V control board wires...' },
+        breaker: { tool: '🔌', cap: 'Resetting the rooftop breaker panel...' },
+        braze:   { tool: '🔥', cap: 'Brazing copper line with N₂ purge...' }
+      };
+
+      // Mode buttons
+      const modeStdBtn = document.getElementById('modeStandardBtn');
+      const modeRushBtn = document.getElementById('modeRushBtn');
+      function updateModeBtns() {
+        if (selectedMode === 'standard') {
+          modeStdBtn.className = "py-2.5 px-2 rounded-xl border-2 border-blue-800 bg-blue-900 text-white font-extrabold text-xs shadow-sm transition active:scale-95";
+          modeRushBtn.className = "py-2.5 px-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-xs shadow-sm transition active:scale-95";
+        } else {
+          modeStdBtn.className = "py-2.5 px-2 rounded-xl border-2 border-slate-300 bg-white text-slate-700 font-extrabold text-xs shadow-sm transition active:scale-95";
+          modeRushBtn.className = "py-2.5 px-2 rounded-xl border-2 border-red-600 bg-gradient-to-r from-red-600 to-orange-600 text-white font-extrabold text-xs shadow-sm transition active:scale-95";
+        }
+      }
+      modeStdBtn.addEventListener('click', () => { selectedMode = 'standard'; updateModeBtns(); });
+      modeRushBtn.addEventListener('click', () => { selectedMode = 'rush'; updateModeBtns(); });
+
+      // =========================================================================
+      // 4. UTILITIES, FX & LIVE ROUTE SCENE
+      // =========================================================================
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function lerpHex(c1, c2, t) {
+        const p = (h) => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+        const a = p(c1), b = p(c2);
+        const r = Math.round(lerp(a[0], b[0], t));
+        const g = Math.round(lerp(a[1], b[1], t));
+        const bl = Math.round(lerp(a[2], b[2], t));
+        return `rgb(${r},${g},${bl})`;
+      }
+
+      function formatClock(elapsedSec) {
+        const dur = state.shiftDuration || 105;
+        const pct = Math.min(1, elapsedSec / dur);
+        const totalMin = Math.floor(SHIFT_START_MIN + pct * (SHIFT_END_MIN - SHIFT_START_MIN));
+        let hr = Math.floor(totalMin / 60);
+        const min = totalMin % 60;
+        const ampm = hr >= 12 ? "PM" : "AM";
+        if (hr > 12) hr -= 12;
+        if (hr === 0) hr = 12;
+        return `${hr}:${min.toString().padStart(2, '0')} ${ampm}`;
+      }
+
+      function updateRouteScene(dt = 0.25) {
+        const pct = clamp((state.elapsedSec || 0) / (state.shiftDuration || 105), 0, 1);
+        const skyTop = document.getElementById('skyTop');
+        const skyBot = document.getElementById('skyBot');
+        const sun = document.getElementById('routeSun');
+        if (!skyTop || !skyBot || !sun) return;
+
+        // Morning (0..0.4) -> Midday (0.4..0.7) -> Golden Sunset (0.7..1)
+        if (pct < 0.45) {
+          const t = pct / 0.45;
+          skyTop.setAttribute('stop-color', lerpHex('#3b82f6', '#0ea5e9', t));
+          skyBot.setAttribute('stop-color', lerpHex('#fde68a', '#e0f2fe', t));
+        } else {
+          const t = (pct - 0.45) / 0.55;
+          skyTop.setAttribute('stop-color', lerpHex('#0ea5e9', '#1e3a8a', t));
+          skyBot.setAttribute('stop-color', lerpHex('#e0f2fe', '#fb923c', t));
+        }
+
+        // Sun arc across sky
+        const sx = 45 + pct * 290;
+        const sy = 40 - Math.sin(pct * Math.PI) * 26;
+        sun.setAttribute('cx', sx.toFixed(1));
+        sun.setAttribute('cy', sy.toFixed(1));
+        sun.setAttribute('fill', pct > 0.72 ? '#fdba74' : '#fef08a');
+
+        // Scroll road, scenery & clouds
+        const speedBoost = (state.vanBoostTimer > 0) ? 2.8 : 1;
+        state.roadOffset = ((state.roadOffset || 0) + dt * 58 * speedBoost) % 30;
+        state.sceneOffset = ((state.sceneOffset || 0) + dt * 26 * speedBoost) % 380;
+        state.cloudOffset = ((state.cloudOffset || 0) + dt * 9) % 380;
+
+        const roadLines = document.getElementById('roadLines');
+        if (roadLines) roadLines.setAttribute('stroke-dashoffset', String(state.roadOffset));
+        const scenery = document.getElementById('routeScenery');
+        if (scenery) scenery.setAttribute('transform', `translate(${-state.sceneOffset.toFixed(1)}, 0)`);
+        const clouds = document.getElementById('routeClouds');
+        if (clouds) clouds.setAttribute('transform', `translate(${-state.cloudOffset.toFixed(1)}, 0)`);
+
+        // Exhaust puff when boosting or driving
+        if (Math.random() < (state.vanBoostTimer > 0 ? 0.65 : 0.14)) {
+          const ex = document.getElementById('vanExhaust');
+          if (ex && ex.childNodes.length < 8) {
+            const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            c.setAttribute('cx', String(32 - Math.random() * 14));
+            c.setAttribute('cy', String(55 - Math.random() * 5));
+            c.setAttribute('r', String(state.vanBoostTimer > 0 ? 4.5 : 2.8));
+            c.setAttribute('fill', state.vanBoostTimer > 0 ? '#fde68a' : '#e2e8f0');
+            c.setAttribute('opacity', '0.7');
+            ex.appendChild(c);
+            setTimeout(() => c.remove(), 350);
+          }
+        }
+      }
+
+      function spawnFloatingText(text, colorClass = "text-amber-300") {
+        const fx = document.getElementById('fxLayer');
+        const el = document.createElement('div');
+        el.className = `float-toast absolute left-1/2 top-24 font-black text-base whitespace-nowrap ${colorClass}`;
+        el.textContent = text;
+        fx.appendChild(el);
+        setTimeout(() => el.remove(), 1300);
+      }
+
+      function shakeScreen() {
+        const frame = document.getElementById('appFrame');
+        frame.classList.remove('shake-frame');
+        void frame.offsetWidth;
+        frame.classList.add('shake-frame');
+      }
+
+      function popConfetti(count = 24) {
+        const fx = document.getElementById('fxLayer');
+        const colors = ['#f59e0b', '#fbbf24', '#ef4444', '#10b981', '#3b82f6', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement('div');
+          p.className = 'confetti-piece';
+          p.style.left = `${Math.random() * 94 + 3}%`;
+          p.style.top = '0px';
+          p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          p.style.animationDelay = `${Math.random() * 0.25}s`;
+          fx.appendChild(p);
+          setTimeout(() => p.remove(), 1450);
+        }
+      }
+
+      function burstEmoji(emoji, count = 10) {
+        const fx = document.getElementById('fxLayer');
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'emoji-particle';
+          el.textContent = emoji;
+          el.style.left = '50%';
+          el.style.top = '42%';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.4 - 0.2);
+          const dist = 65 + Math.random() * 85;
+          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+          el.style.setProperty('--rot', `${(Math.random() - 0.5) * 260}deg`);
+          fx.appendChild(el);
+          setTimeout(() => el.remove(), 980);
+        }
+      }
+
+      function setTicker(msg) {
+        const el = document.getElementById('statusTicker');
+        if (el) el.textContent = msg;
+      }
+
+      function updateHUD() {
+        document.getElementById('clockDisplay').textContent = formatClock(state.elapsedSec || 0);
+        document.getElementById('scoreDisplay').textContent = state.score || 0;
+        document.getElementById('energyText').textContent = `${Math.round(state.energy || 0)}%`;
+        document.getElementById('stressText').textContent = `${Math.round(state.stress || 0)}%`;
+        document.getElementById('energyBar').style.width = `${clamp(state.energy || 0, 0, 100)}%`;
+        document.getElementById('stressBar').style.width = `${clamp(state.stress || 0, 0, 100)}%`;
+        document.getElementById('jobsCountDisplay').textContent = state.jobsFixed || 0;
+        document.getElementById('miniCalls').textContent = state.callsAnswered || 0;
+        document.getElementById('miniApples').textContent = state.applesEaten || 0;
+        document.getElementById('miniChicken').textContent = state.chickenEaten || 0;
+        document.getElementById('queueCountBadge').textContent = `${(state.tasks || []).length} Active`;
+
+        // Combo UI
+        const pill = document.getElementById('comboPill');
+        const cWrap = document.getElementById('comboBarWrap');
+        const cLbl = document.getElementById('comboBarLabel');
+        const cFill = document.getElementById('comboBarFill');
+        if ((state.combo || 1) >= 2 && (state.comboTimer || 0) > 0) {
+          pill.textContent = `x${state.combo}`;
+          pill.classList.remove('hidden');
+          cWrap.classList.remove('hidden');
+          cLbl.textContent = `🔥 x${state.combo} Streak!`;
+          cFill.style.width = `${clamp((state.comboTimer / 15) * 100, 0, 100)}%`;
+        } else {
+          pill.classList.add('hidden');
+          cWrap.classList.add('hidden');
+        }
+
+        const lunchBtn = document.getElementById('lunchBreakBtn');
+        if (state.lunchEarned && !state.lunchUsed) lunchBtn.classList.remove('hidden');
+        else lunchBtn.classList.add('hidden');
+      }
+
+      // =========================================================================
+      // 5. CORE GAME LOOP & PAUSE
+      // =========================================================================
+      function clearActiveLoops() {
+        if (activeLoops.braze) { clearInterval(activeLoops.braze); activeLoops.braze = null; }
+        if (activeLoops.charge) { clearInterval(activeLoops.charge); activeLoops.charge = null; }
+        if (activeLoops.ring) { clearInterval(activeLoops.ring); activeLoops.ring = null; }
+      }
+
+      function stopPickupTimer() {
+        if (activeLoops.pickup) { clearTimeout(activeLoops.pickup); activeLoops.pickup = null; }
+        const host = document.getElementById('reflexPickupHost');
+        if (host) host.innerHTML = '';
+      }
+
+      function startGame() {
+        initAudio();
+        if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+        clearActiveLoops();
+        stopPickupTimer();
+
+        const isRush = selectedMode === 'rush';
+        state = {
+          running: true,
+          paused: false,
+          mode: selectedMode,
+          scoreMult: isRush ? 1.25 : 1,
+          shiftDuration: isRush ? 85 : 105,
+          elapsedSec: 0,
+          score: 0,
+          energy: 100,
+          stress: 10,
+          jobsFixed: 0,
+          callsAnswered: 0,
+          applesEaten: 0,
+          chickenEaten: 0,
+          combo: 1,
+          comboTimer: 0,
+          bestCombo: 1,
+          lunchEarned: false,
+          lunchUsed: false,
+          tasks: [],
+          nextTaskId: 1,
+          activeTaskId: null,
+          activeCall: null,
+          rewardDrop: null,
+          emailBag: [],
+          lastEmailIdx: -1,
+          callerBags: { cari: [], mike: [], shane: [] },
+          lastCallerMsgIdx: { cari: -1, mike: -1, shane: -1 },
+          tickTimer: null,
+          taskSpawnTimer: isRush ? 2.8 : 3.6,
+          callSpawnTimer: isRush ? 9 : 11,
+          rewardSpawnTimer: 11,
+          pickupSpawnTimer: 9,
+          vanBoostTimer: 0,
+          roadOffset: 0,
+          sceneOffset: 0,
+          cloudOffset: 0
+        };
+
+        document.getElementById('modeBadge').textContent = isRush ? 'FRIDAY RUSH 🔥' : 'MONDAY SHIFT';
+        document.getElementById('pauseToggleBtn').textContent = '⏸️';
+        document.getElementById('titleScreen').classList.add('hidden');
+        document.getElementById('endScreen').classList.add('hidden');
+        document.getElementById('pauseModal').classList.add('hidden');
+        document.getElementById('callModal').classList.add('hidden');
+        document.getElementById('miniGameModal').classList.add('hidden');
+        document.getElementById('rewardDropContainer').classList.add('hidden');
+
+        // Seed 3 varied starting tasks
+        spawnTask('wiring');
+        spawnTask('charge');
+        spawnTask('breaker');
+        renderTasks();
+        updateHUD();
+        updateRouteScene(0);
+        setTicker(isRush ? "Friday Rush! Keep that streak alive!" : "7:00 AM — First calls rolling in!");
+
+        state.tickTimer = setInterval(gameTick, 250);
+      }
+
+      function togglePause() {
+        if (!state.running) return;
+        state.paused = !state.paused;
+        document.getElementById('pauseModal').classList.toggle('hidden', !state.paused);
+        document.getElementById('pauseToggleBtn').textContent = state.paused ? '▶️' : '⏸️';
+        if (state.paused) {
+          if (activeLoops.ring) { clearInterval(activeLoops.ring); activeLoops.ring = null; }
+        } else if (state.activeCall && !document.getElementById('callActionsInitial').classList.contains('hidden')) {
+          startRingLoop();
+        }
+      }
+
+      function quitToTitle() {
+        state.running = false;
+        state.paused = false;
+        if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+        clearActiveLoops();
+        stopPickupTimer();
+        document.getElementById('pauseModal').classList.add('hidden');
+        document.getElementById('callModal').classList.add('hidden');
+        document.getElementById('miniGameModal').classList.add('hidden');
+        document.getElementById('titleScreen').classList.remove('hidden');
+        renderCareerUI();
+      }
+
+      function gameTick() {
+        if (!state.running || state.paused) return;
+        const dt = 0.25;
+        state.elapsedSec += dt;
+        if (state.vanBoostTimer > 0) state.vanBoostTimer = Math.max(0, state.vanBoostTimer - dt);
+
+        // Combo decay
+        if (state.combo > 1) {
+          state.comboTimer -= dt;
+          if (state.comboTimer <= 0) {
+            state.combo = 1;
+            state.comboTimer = 0;
+          }
+        }
+
+        // Rush ticket timers
+        let changedRush = false;
+        state.tasks.forEach(t => {
+          if (t.rush && t.rushLeft > 0) {
+            t.rushLeft = Math.max(0, t.rushLeft - dt);
+            if (t.rushLeft === 0) {
+              t.rush = false;
+              changedRush = true;
+            }
+          }
+        });
+        if (changedRush) renderTasks();
+
+        // Gentle energy drain & stress pressure
+        const rushPace = state.mode === 'rush' ? 1.25 : 1;
+        state.energy = clamp(state.energy - dt * 1.05 * rushPace, 0, 100);
+        let taskPressure = Math.max(0, state.tasks.length - 1) * 0.38 * rushPace;
+        if (state.energy < 25) taskPressure += 0.9;
+        state.stress = clamp(state.stress + dt * taskPressure, 0, 100);
+
+        // Task spawner
+        state.taskSpawnTimer -= dt;
+        if (state.taskSpawnTimer <= 0 && state.tasks.length < 6) {
+          spawnTask();
+          state.taskSpawnTimer = (state.mode === 'rush' ? 4.2 : 5.4) + Math.random() * 2.4;
+        }
+
+        // Incoming phone calls
+        if (!state.activeCall && !state.activeTaskId) {
+          state.callSpawnTimer -= dt;
+          if (state.callSpawnTimer <= 0) {
+            triggerIncomingCall();
+            state.callSpawnTimer = (state.mode === 'rush' ? 12 : 15) + Math.random() * 5;
+          }
+        }
+
+        // Reward drop (Apples + Cheap Chicken Monday ~22%)
+        state.rewardSpawnTimer -= dt;
+        if (state.rewardSpawnTimer <= 0 && !state.rewardDrop) {
+          const isChicken = Math.random() < 0.22;
+          spawnRewardDrop(isChicken ? 'chicken' : 'apple');
+          state.rewardSpawnTimer = 14 + Math.random() * 6;
+        }
+
+        // Floating reflex pickup on route banner
+        state.pickupSpawnTimer -= dt;
+        if (state.pickupSpawnTimer <= 0 && !state.activeTaskId && !state.activeCall) {
+          spawnReflexPickup();
+          state.pickupSpawnTimer = 16 + Math.random() * 7;
+        }
+
+        // Lunch break unlock after 3 jobs
+        if (!state.lunchEarned && state.jobsFixed >= 3) {
+          state.lunchEarned = true;
+          spawnFloatingText("Lunch Break Earned! 🍗", "text-amber-300");
+          setTicker("Lunch break unlocked! Tap 🍗 Lunch! anytime.");
+        }
+
+        updateRouteScene(dt);
+        updateHUD();
+
+        if (state.stress >= 100) endGame(false);
+        else if (state.elapsedSec >= state.shiftDuration) endGame(true);
+      }
+
+      function computeRank(score, completed) {
+        if (!completed) return "Needs Coffee";
+        if (score >= 1600) return "JMI Legend";
+        if (score >= 1050) return "Senior Tech";
+        if (score >= 600) return "Journeyman";
+        return "Apprentice";
+      }
+
+      function endGame(completed) {
+        state.running = false;
+        state.paused = false;
+        if (state.tickTimer) { clearInterval(state.tickTimer); state.tickTimer = null; }
+        clearActiveLoops();
+        stopPickupTimer();
+        document.getElementById('callModal').classList.add('hidden');
+        document.getElementById('miniGameModal').classList.add('hidden');
+        document.getElementById('pauseModal').classList.add('hidden');
+
+        // Persist career stats
+        const isNewBest = state.score > career.bestScore;
+        if (isNewBest) career.bestScore = state.score;
+        if (completed) career.shifts += 1;
+        career.totalJobs += state.jobsFixed;
+        career.totalChicken += state.chickenEaten;
+        saveCareer();
+
+        const badge = document.getElementById('endBadge');
+        const title = document.getElementById('endTitle');
+        const sub = document.getElementById('endSubtitle');
+        const stamp = document.getElementById('endRankStamp');
+        const newBest = document.getElementById('endNewBest');
+
+        stamp.textContent = computeRank(state.score, completed);
+        newBest.classList.toggle('hidden', !isNewBest);
+
+        if (completed) {
+          sfxChickenFanfare();
+          popConfetti(32);
+          burstEmoji('🍗', 8);
+          badge.className = "inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-emerald-400 text-slate-950";
+          badge.textContent = "Shift Complete!";
+          title.textContent = "4:30 PM — Clocked Out";
+          sub.textContent = "Shiet Johnson! You crushed that shift, Shaun. Head home to Cari!";
+        } else {
+          sfxError();
+          shakeScreen();
+          badge.className = "inline-block px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider bg-rose-500 text-white";
+          badge.textContent = "Burned Out!";
+          title.textContent = "Stress Hit 100%";
+          sub.textContent = "Too many rooftop calls at once—grab an apple and run it back!";
+        }
+
+        document.getElementById('endScore').textContent = state.score;
+        document.getElementById('endJobs').textContent = state.jobsFixed;
+        document.getElementById('endBestStreak').textContent = `x${state.bestCombo || 1}`;
+        document.getElementById('endCalls').textContent = state.callsAnswered;
+        document.getElementById('endApples').textContent = state.applesEaten;
+        document.getElementById('endChicken').textContent = state.chickenEaten;
+        document.getElementById('endScreen').classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // 6. REWARD DROPS & FLOATING REFLEX PICKUPS
+      // =========================================================================
+      function spawnReflexPickup() {
+        const host = document.getElementById('reflexPickupHost');
+        if (!host) return;
+        stopPickupTimer();
+        const isCoffee = Math.random() < 0.5;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "pickup-bounce bg-white/95 border-2 border-amber-400 shadow-lg rounded-full px-2.5 py-1 text-xs font-black text-blue-950 flex items-center gap-1 active:scale-90 transition";
+        btn.innerHTML = isCoffee ? `<span>☕</span><span>+60</span>` : `<span>🍎</span><span>+60</span>`;
+        btn.addEventListener('click', () => {
+          stopPickupTimer();
+          state.score += 60;
+          state.energy = clamp(state.energy + (isCoffee ? 24 : 18), 0, 100);
+          state.stress = clamp(state.stress - (isCoffee ? 8 : 10), 0, 100);
+          if (!isCoffee) state.applesEaten += 1;
+          sfxComboSuccess(2);
+          haptic(25);
+          burstEmoji(isCoffee ? '☕' : '🍎', 6);
+          spawnFloatingText(isCoffee ? "☕ Iced Coffee! +60" : "🍎 Crisp! +60", "text-amber-300");
+          updateHUD();
+        });
+        host.appendChild(btn);
+        activeLoops.pickup = setTimeout(() => { host.innerHTML = ''; }, 5800);
+      }
+
+      function spawnRewardDrop(type) {
+        state.rewardDrop = type;
+        const container = document.getElementById('rewardDropContainer');
+        container.innerHTML = '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        if (type === 'chicken') {
+          btn.className = "w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-blue-950 font-black text-sm shadow-md border-2 border-amber-500 flex items-center justify-between active:scale-[0.98] transition";
+          btn.innerHTML = `<span class="flex items-center gap-2"><span class="text-xl">🍗</span> Cheap Chicken Monday!</span><span class="text-[11px] bg-blue-950 text-amber-300 px-2 py-0.5 rounded-full">TAP +250</span>`;
+          setTicker("Cheap Chicken Monday drop available!");
+        } else {
+          btn.className = "w-full py-2.5 px-3 rounded-2xl bg-gradient-to-r from-rose-500 to-red-500 text-white font-black text-sm shadow-md border-2 border-rose-300 flex items-center justify-between active:scale-[0.98] transition";
+          btn.innerHTML = `<span class="flex items-center gap-2"><span class="text-xl">🍎</span> Crisp Apple Break!</span><span class="text-[11px] bg-white/25 px-2 py-0.5 rounded-full">TAP +75</span>`;
+          setTicker("Crisp apple ready in the JMI van!");
+        }
+        btn.addEventListener('click', () => claimReward(type));
+        container.appendChild(btn);
+        container.classList.remove('hidden');
+        playTone(660, 0.08, 'sine', 0.06);
+      }
+
+      function claimReward(type) {
+        if (type === 'chicken') {
+          state.energy = clamp(state.energy + 50, 0, 100);
+          state.stress = clamp(state.stress - 35, 0, 100);
+          state.score += 250;
+          state.chickenEaten += 1;
+          sfxChickenFanfare();
+          haptic([30, 40, 50]);
+          popConfetti(28);
+          burstEmoji('🍗', 10);
+          spawnFloatingText("🍗 Shiet Johnson! +250", "text-amber-300");
+          setTicker("Cheap Chicken Monday feast hit the spot!");
+        } else {
+          state.energy = clamp(state.energy + 22, 0, 100);
+          state.stress = clamp(state.stress - 12, 0, 100);
+          state.score += 75;
+          state.applesEaten += 1;
+          sfxComboSuccess(1);
+          haptic(25);
+          popConfetti(14);
+          burstEmoji('🍎', 7);
+          spawnFloatingText("🍎 Not Bad! +75", "text-emerald-300");
+          setTicker("Crisp apple! Nice quick boost.");
+        }
+        state.rewardDrop = null;
+        document.getElementById('rewardDropContainer').classList.add('hidden');
+        updateHUD();
+      }
+
+      // =========================================================================
+      // 7. TASK QUEUE
+      // =========================================================================
+      function spawnTask(forcedType) {
+        let tpl;
+        if (forcedType) {
+          tpl = TASK_TEMPLATES.find(t => t.type === forcedType) || TASK_TEMPLATES[0];
+        } else {
+          const totalWeight = TASK_TEMPLATES.reduce((sum, t) => sum + t.weight, 0);
+          let r = Math.random() * totalWeight;
+          tpl = TASK_TEMPLATES[0];
+          for (const c of TASK_TEMPLATES) {
+            r -= c.weight;
+            if (r <= 0) { tpl = c; break; }
+          }
+        }
+        const isRush = !forcedType && Math.random() < (state.mode === 'rush' ? 0.3 : 0.18);
+        state.tasks.push({
+          id: state.nextTaskId++,
+          ...tpl,
+          urgent: !isRush && Math.random() < 0.28,
+          rush: isRush,
+          rushLeft: isRush ? 24 : 0
+        });
+        if (tpl.type === 'email') sfxEmail();
+        if (isRush) setTicker(`⚡ Mike called a 2x RUSH ${tpl.title}!`);
+        renderTasks();
+        updateHUD();
+      }
+
+      function renderTasks() {
+        const list = document.getElementById('taskQueue');
+        list.innerHTML = '';
+
+        if (state.tasks.length === 0) {
+          list.innerHTML = `
+            <div class="bg-white/75 border border-dashed border-slate-300 rounded-2xl p-6 text-center text-slate-500 my-auto">
+              <div class="text-3xl mb-1">😎</div>
+              <div class="font-bold text-sm">Caught up for a second!</div>
+              <div class="text-xs">New JMI dispatch alerts incoming...</div>
+            </div>`;
+          return;
+        }
+
+        const colorMap = {
+          blue: 'border-l-blue-600 bg-white',
+          indigo: 'border-l-indigo-600 bg-white',
+          orange: 'border-l-orange-500 bg-white',
+          cyan: 'border-l-cyan-500 bg-white',
+          amber: 'border-l-amber-500 bg-white',
+          slate: 'border-l-slate-700 bg-white'
+        };
+
+        state.tasks.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const borderCls = t.rush ? 'border-amber-400 border-l-amber-500 bg-amber-50/70 rush-pulse' : `border-slate-200 ${colorMap[t.color] || 'bg-white'} ${t.urgent ? 'urgent-pulse' : ''}`;
+          btn.className = `w-full text-left p-3 rounded-2xl shadow-sm border border-l-4 ${borderCls} hover:bg-blue-50/40 active:scale-[0.98] transition flex items-center justify-between gap-2.5`;
+          btn.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">${t.icon}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-extrabold text-sm text-slate-900 truncate">${t.title}</span>
+                  ${t.rush ? '<span class="text-[9px] font-black uppercase bg-amber-400 text-blue-950 px-1.5 py-0.5 rounded shrink-0">2x Rush</span>' : ''}
+                  ${t.urgent ? '<span class="text-[9px] font-black uppercase bg-rose-100 text-rose-700 px-1.5 py-0.5 rounded shrink-0">Urgent</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-500 font-medium truncate">${t.sub}</div>
+              </div>
+            </div>
+            <div class="shrink-0 ${t.rush ? 'bg-amber-500 text-blue-950' : 'bg-blue-800 text-white'} text-xs font-extrabold px-3 py-1.5 rounded-xl">Fix</div>
+          `;
+          btn.addEventListener('click', () => openTask(t.id));
+          list.appendChild(btn);
+        });
+      }
+
+      function completeTask(taskId, bonusPts = 0, msg = null) {
+        const idx = state.tasks.findIndex(t => t.id === taskId);
+        if (idx === -1) return;
+        const task = state.tasks[idx];
+        state.tasks.splice(idx, 1);
+
+        // Update combo streak
+        if (state.comboTimer > 0) state.combo = Math.min(4, state.combo + 1);
+        else state.combo = 1;
+        state.comboTimer = 15;
+        if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+
+        const rushMult = task.rush ? 2 : 1;
+        const base = (task.pts + bonusPts) * rushMult * state.scoreMult;
+        const comboBonus = 1 + (state.combo - 1) * 0.25;
+        const earned = Math.round(base * comboBonus);
+
+        state.score += earned;
+        state.jobsFixed += 1;
+        state.stress = clamp(state.stress - 12, 0, 100);
+        state.energy = clamp(state.energy - 2.5, 0, 100);
+        state.vanBoostTimer = 2.6;
+
+        const phrase = msg || CATCHPHRASES[Math.floor(Math.random() * CATCHPHRASES.length)];
+        sfxComboSuccess(state.combo);
+        haptic([20, 25, 30]);
+        popConfetti(task.rush ? 26 : 14);
+        spawnFloatingText(`${phrase} +${earned}${state.combo >= 2 ? ` (x${state.combo})` : ''}`, task.rush ? "text-amber-300" : "text-emerald-300");
+        setTicker(`${task.title} done! (+${earned} pts)`);
+        closeMiniGame();
+        renderTasks();
+        updateHUD();
+      }
+
+      function openTask(taskId) {
+        if (state.paused) return;
+        const task = state.tasks.find(t => t.id === taskId);
+        if (!task) return;
+        clearActiveLoops();
+        state.activeTaskId = taskId;
+
+        document.getElementById('mgIcon').textContent = task.icon;
+        document.getElementById('mgTitle').textContent = task.title;
+        document.getElementById('mgRushBadge').classList.toggle('hidden', !task.rush);
+
+        const meta = WORKER_META[task.type] || { tool: '🔧', cap: 'Dialing it in for JMI...' };
+        document.getElementById('shaunToolIcon').textContent = meta.tool;
+        document.getElementById('shaunWorkerCaption').textContent = meta.cap;
+
+        const body = document.getElementById('mgBody');
+        if (task.type === 'email') renderEmailGame(body, task);
+        else if (task.type === 'report') renderReportGame(body, task);
+        else if (task.type === 'wiring') renderWiringGame(body, task);
+        else if (task.type === 'charge') renderChargingGame(body, task);
+        else if (task.type === 'breaker') renderBreakerGame(body, task);
+        else if (task.type === 'braze') renderBrazeGame(body, task);
+
+        document.getElementById('miniGameModal').classList.remove('hidden');
+      }
+
+      function closeMiniGame() {
+        clearActiveLoops();
+        state.activeTaskId = null;
+        document.getElementById('miniGameModal').classList.add('hidden');
+      }
+
+      function nextFromBag(total, bag, lastIdx) {
+        if (!Array.isArray(bag) || bag.length === 0) {
+          const fresh = Array.from({ length: total }, (_, i) => i);
+          for (let i = fresh.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+          }
+          if (fresh.length > 1 && fresh[fresh.length - 1] === lastIdx) {
+            [fresh[0], fresh[fresh.length - 1]] = [fresh[fresh.length - 1], fresh[0]];
+          }
+          bag.push(...fresh);
+        }
+        return bag.pop();
+      }
+
+      // =========================================================================
+      // 8. MINI-GAME 1: WORK EMAILS (WITH SENT! RUBBER STAMP)
+      // =========================================================================
+      function renderEmailGame(container, task) {
+        if (!state.emailBag) state.emailBag = [];
+        const emIdx = nextFromBag(EMAIL_SCENARIOS.length, state.emailBag, state.lastEmailIdx);
+        state.lastEmailIdx = emIdx;
+        const sc = EMAIL_SCENARIOS[emIdx];
+        let selectedPriority = null;
+        let selectedOptionIdx = null;
+        const attached = { photo: false, schedule: false };
+        let sent = false;
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5 text-slate-900 relative" id="emCardWrap">
+            <div id="emStamp" class="hidden absolute left-1/2 top-1/2 z-20 border-4 border-emerald-600 text-emerald-700 bg-white/90 px-4 py-1.5 rounded-xl font-black text-2xl tracking-widest uppercase shadow-xl pointer-events-none">
+              SENT!
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+              <div class="flex items-center justify-between text-[10px] font-bold text-slate-500 mb-1">
+                <span class="truncate">From: <span class="text-blue-800">${sc.from}</span></span>
+                <span class="bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded uppercase">Inbox</span>
+              </div>
+              <div class="text-sm font-black text-slate-900 mb-1">${sc.subject}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${sc.body}</p>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase mb-1">1. Tag Priority</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" data-prio="High" class="em-prio py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 bg-white text-slate-700 active:scale-95 transition">🔴 High</button>
+                <button type="button" data-prio="Normal" class="em-prio py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 bg-white text-slate-700 active:scale-95 transition">🟡 Normal</button>
+                <button type="button" data-prio="Low" class="em-prio py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 bg-white text-slate-700 active:scale-95 transition">🟢 Low</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-extrabold text-slate-500 uppercase mb-1">2. Choose Reply</div>
+              <div class="flex flex-col gap-1.5" id="emOptions"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="emAttPhoto" class="py-2 px-2 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 active:scale-95 transition">
+                📎 Attach JMI Photo
+              </button>
+              <button type="button" id="emAttSched" class="py-2 px-2 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 active:scale-95 transition">
+                📅 Add to Route
+              </button>
+            </div>
+
+            <div id="emFeedback" class="text-[11px] font-bold text-center min-h-[16px]"></div>
+            <button type="button" id="emSendBtn" disabled class="w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition">
+              Send Email Reply
+            </button>
+          </div>
+        `;
+
+        const prioBtns = container.querySelectorAll('.em-prio');
+        const optWrap = document.getElementById('emOptions');
+        const attPhoto = document.getElementById('emAttPhoto');
+        const attSched = document.getElementById('emAttSched');
+        const feedback = document.getElementById('emFeedback');
+        const sendBtn = document.getElementById('emSendBtn');
+        const stamp = document.getElementById('emStamp');
+
+        function updateSendState() {
+          if (selectedPriority && selectedOptionIdx !== null && !sent) {
+            sendBtn.disabled = false;
+            sendBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-blue-800 hover:bg-blue-700 text-white shadow-md active:scale-[0.98] transition";
+          }
+        }
+
+        prioBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (sent) return;
+            selectedPriority = btn.dataset.prio;
+            playTone(640, 0.05, 'sine', 0.05);
+            prioBtns.forEach(b => b.className = "em-prio py-2 rounded-xl text-xs font-extrabold border-2 border-slate-200 bg-white text-slate-700 active:scale-95 transition");
+            btn.className = "em-prio py-2 rounded-xl text-xs font-extrabold border-2 border-blue-700 bg-blue-50 text-blue-950 active:scale-95 transition";
+            updateSendState();
+          });
+        });
+
+        const shuffled = [...sc.options].sort(() => Math.random() - 0.5);
+        shuffled.forEach((opt, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = "em-opt w-full text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold text-slate-700 active:scale-[0.99] transition";
+          b.textContent = opt.text;
+          b.addEventListener('click', () => {
+            if (sent) return;
+            selectedOptionIdx = i;
+            playTone(720, 0.05, 'sine', 0.05);
+            container.querySelectorAll('.em-opt').forEach(el => {
+              el.className = "em-opt w-full text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-semibold text-slate-700 active:scale-[0.99] transition";
+            });
+            b.className = "em-opt w-full text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-extrabold text-emerald-900 transition";
+            updateSendState();
+          });
+          optWrap.appendChild(b);
+        });
+
+        attPhoto.addEventListener('click', () => {
+          if (sent) return;
+          attached.photo = !attached.photo;
+          playTone(attached.photo ? 820 : 420, 0.05, 'sine', 0.05);
+          attPhoto.className = attached.photo
+            ? "py-2 px-2 rounded-xl text-[11px] font-black border-2 border-emerald-500 bg-emerald-50 text-emerald-800 active:scale-95 transition"
+            : "py-2 px-2 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 active:scale-95 transition";
+        });
+
+        attSched.addEventListener('click', () => {
+          if (sent) return;
+          attached.schedule = !attached.schedule;
+          playTone(attached.schedule ? 860 : 420, 0.05, 'sine', 0.05);
+          attSched.className = attached.schedule
+            ? "py-2 px-2 rounded-xl text-[11px] font-black border-2 border-emerald-500 bg-emerald-50 text-emerald-800 active:scale-95 transition"
+            : "py-2 px-2 rounded-xl text-[11px] font-bold border-2 border-slate-200 bg-slate-50 text-slate-600 active:scale-95 transition";
+        });
+
+        sendBtn.addEventListener('click', () => {
+          if (sent) return;
+          if (!shuffled[selectedOptionIdx].best) {
+            sfxError();
+            shakeScreen();
+            haptic([30, 30]);
+            state.stress = clamp(state.stress + 6, 0, 100);
+            feedback.textContent = "⚠️ Pick a professional reply for the client!";
+            feedback.className = "text-[11px] font-extrabold text-center text-rose-600 min-h-[16px]";
+            updateHUD();
+            return;
+          }
+          sent = true;
+          sendBtn.disabled = true;
+          sfxStamp();
+          haptic(35);
+          const rightPrio = selectedPriority === sc.bestPriority;
+          stamp.textContent = rightPrio ? "SENT! PRO" : "SENT!";
+          stamp.classList.remove('hidden');
+          stamp.classList.add('stamp-slam');
+          const bonus = (attached.photo ? 20 : 0) + (attached.schedule ? 20 : 0) + (rightPrio ? 35 : 0);
+          setTimeout(() => {
+            if (state.activeTaskId === task.id) {
+              completeTask(task.id, bonus, rightPrio ? "Not Bad!" : "Email Sent!");
+            }
+          }, 420);
+        });
+      }
+
+      // =========================================================================
+      // 9. MINI-GAME 2: DAILY JOB REPORT + TOUCH SIGNATURE CANVAS
+      // =========================================================================
+      function renderReportGame(container, task) {
+        const checked = {};
+        let signed = false;
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5 text-slate-900">
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5">
+              <div class="text-xs font-black text-amber-900 uppercase tracking-wide">📋 JMI Daily Service Report</div>
+              <div class="text-[11px] text-amber-800 font-semibold">Check all 4 items &amp; sign below for Mike.</div>
+            </div>
+            <div class="flex flex-col gap-1.5" id="repItems"></div>
+
+            <div class="bg-slate-50 border-2 border-slate-300 rounded-2xl p-2">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[10px] font-black uppercase text-slate-500">Shaun's Signature</span>
+                <button type="button" id="repClearSig" class="text-[10px] font-bold text-blue-700 hover:underline">Clear</button>
+              </div>
+              <canvas id="repSigCanvas" width="320" height="72" class="sig-canvas w-full h-[68px] bg-white rounded-xl border border-dashed border-slate-400"></canvas>
+            </div>
+
+            <button type="button" id="repSubmitBtn" disabled class="w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition">
+              Check Items &amp; Sign (0/${REPORT_ITEMS.length})
+            </button>
+          </div>
+        `;
+
+        const wrap = document.getElementById('repItems');
+        const submitBtn = document.getElementById('repSubmitBtn');
+        const sigCanvas = document.getElementById('repSigCanvas');
+        const clearBtn = document.getElementById('repClearSig');
+        const ctx = sigCanvas.getContext('2d');
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        function refreshBtn() {
+          const count = Object.values(checked).filter(Boolean).length;
+          if (count === REPORT_ITEMS.length && signed) {
+            submitBtn.disabled = false;
+            submitBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-[0.98] transition";
+            submitBtn.textContent = "✓ Stamp & Submit Report";
+          } else {
+            submitBtn.disabled = true;
+            submitBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition";
+            submitBtn.textContent = count < REPORT_ITEMS.length
+              ? `Check Items (${count}/${REPORT_ITEMS.length})`
+              : "✍️ Sign above to Submit!";
+          }
+        }
+
+        REPORT_ITEMS.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = "w-full text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 flex items-center justify-between active:scale-[0.98] transition";
+          btn.innerHTML = `<span>${item.label}</span><span class="text-base">⬜</span>`;
+          btn.addEventListener('click', () => {
+            checked[item.id] = !checked[item.id];
+            sfxWireSnap();
+            if (checked[item.id]) {
+              btn.className = "w-full text-left p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs font-extrabold text-emerald-900 flex items-center justify-between transition";
+              btn.innerHTML = `<span>${item.label}</span><span class="text-base">✅</span>`;
+            } else {
+              btn.className = "w-full text-left p-2.5 rounded-xl border-2 border-slate-200 bg-white text-xs font-bold text-slate-700 flex items-center justify-between active:scale-[0.98] transition";
+              btn.innerHTML = `<span>${item.label}</span><span class="text-base">⬜</span>`;
+            }
+            refreshBtn();
+          });
+          wrap.appendChild(btn);
+        });
+
+        let drawing = false;
+        function sigPos(e) {
+          const rect = sigCanvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (sigCanvas.width / rect.width),
+            y: (e.clientY - rect.top) * (sigCanvas.height / rect.height)
+          };
+        }
+
+        sigCanvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          drawing = true;
+          const p = sigPos(e);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          signed = true;
+          refreshBtn();
+        });
+        sigCanvas.addEventListener('pointermove', (e) => {
+          if (!drawing) return;
+          e.preventDefault();
+          const p = sigPos(e);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        });
+        const stopDraw = () => { drawing = false; };
+        sigCanvas.addEventListener('pointerup', stopDraw);
+        sigCanvas.addEventListener('pointerleave', stopDraw);
+        sigCanvas.addEventListener('pointercancel', stopDraw);
+
+        clearBtn.addEventListener('click', () => {
+          ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+          signed = false;
+          refreshBtn();
+        });
+
+        submitBtn.addEventListener('click', () => {
+          sfxStamp();
+          completeTask(task.id, 40, "Report Filed!");
+        });
+      }
+
+      // =========================================================================
+      // 10. MINI-GAME 3: THERMOSTAT WIRING (CURVED SVG WIRES + 24V POWER LED)
+      // =========================================================================
+      function renderWiringGame(container, task) {
+        const wires = [
+          { code: "R", name: "24V Hot", bg: "bg-red-600 text-white", hex: "#dc2626" },
+          { code: "Y", name: "Cooling", bg: "bg-yellow-400 text-slate-950", hex: "#facc15" },
+          { code: "G", name: "Fan",     bg: "bg-emerald-600 text-white", hex: "#10b981" },
+          { code: "W", name: "Heat",    bg: "bg-slate-100 text-slate-900 border border-slate-400", hex: "#94a3b8" },
+          { code: "C", name: "Common",  bg: "bg-blue-700 text-white", hex: "#2563eb" }
+        ];
+        let selectedCode = null;
+        const matched = {};
+        const shuffledTerms = [...wires].sort(() => Math.random() - 0.5);
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5">
+            <div class="flex items-center justify-between bg-slate-900 text-white px-3 py-2 rounded-xl border border-slate-700">
+              <div class="flex items-center gap-2">
+                <span id="wireLed" class="w-3 h-3 rounded-full bg-slate-600 border border-slate-400"></span>
+                <span id="wireLedText" class="text-[11px] font-black uppercase tracking-wide text-slate-400">24V Board: Offline</span>
+              </div>
+              <span id="wireFanIcon" class="text-lg">🌀</span>
+            </div>
+
+            <div class="text-[11px] font-bold text-slate-500 text-center">Tap wire then terminal (or match colors):</div>
+
+            <div id="wireBoard" class="relative grid grid-cols-[1fr_44px_1fr] items-center gap-y-2">
+              <svg id="wireSvgOverlay" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+              <div class="flex flex-col gap-2 relative z-20" id="wireCol"></div>
+              <div></div>
+              <div class="flex flex-col gap-2 relative z-20" id="termCol"></div>
+            </div>
+          </div>
+        `;
+
+        const board = document.getElementById('wireBoard');
+        const svg = document.getElementById('wireSvgOverlay');
+        const wireCol = document.getElementById('wireCol');
+        const termCol = document.getElementById('termCol');
+        const led = document.getElementById('wireLed');
+        const ledText = document.getElementById('wireLedText');
+        const fanIcon = document.getElementById('wireFanIcon');
+
+        function drawCurvedWire(code, hex) {
+          const wb = document.getElementById(`wire_${code}`);
+          const tb = document.getElementById(`term_${code}`);
+          if (!wb || !tb) return;
+          const bRect = board.getBoundingClientRect();
+          const wRect = wb.getBoundingClientRect();
+          const tRect = tb.getBoundingClientRect();
+          const x1 = wRect.right - bRect.left;
+          const y1 = wRect.top + wRect.height / 2 - bRect.top;
+          const x2 = tRect.left - bRect.left;
+          const y2 = tRect.top + tRect.height / 2 - bRect.top;
+          const cx = (x1 + x2) / 2;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+          path.setAttribute('fill', 'none');
+          path.setAttribute('stroke', hex);
+          path.setAttribute('stroke-width', '5');
+          path.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(path);
+        }
+
+        wires.forEach(w => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.id = `wire_${w.code}`;
+          b.className = `py-2.5 px-2.5 rounded-xl font-black text-xs shadow-sm transition active:scale-95 ${w.bg}`;
+          b.textContent = `${w.code} — ${w.name}`;
+          b.addEventListener('click', () => {
+            if (matched[w.code]) return;
+            selectedCode = w.code;
+            sfxWireSnap();
+            wires.forEach(x => document.getElementById(`wire_${x.code}`)?.classList.remove('ring-4', 'ring-blue-400'));
+            b.classList.add('ring-4', 'ring-blue-400');
+          });
+          wireCol.appendChild(b);
+        });
+
+        shuffledTerms.forEach(t => {
+          const tb = document.createElement('button');
+          tb.type = 'button';
+          tb.id = `term_${t.code}`;
+          tb.className = "py-2.5 px-2 rounded-xl font-black text-xs bg-slate-800 text-amber-300 border-2 border-slate-600 shadow-sm transition active:scale-95";
+          tb.textContent = `[ ${t.code} ]`;
+          tb.addEventListener('click', () => {
+            if (!selectedCode || matched[t.code]) return;
+            if (selectedCode === t.code) {
+              matched[t.code] = true;
+              sfxWireSnap();
+              haptic(20);
+              tb.className = "py-2.5 px-2 rounded-xl font-black text-xs bg-emerald-600 text-white border-2 border-emerald-400";
+              tb.textContent = `${t.code} ✓`;
+              const wb = document.getElementById(`wire_${t.code}`);
+              if (wb) {
+                wb.classList.remove('ring-4', 'ring-blue-400');
+                wb.classList.add('opacity-70');
+              }
+              drawCurvedWire(t.code, t.hex);
+              selectedCode = null;
+              if (Object.keys(matched).length === wires.length) {
+                led.className = "w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]";
+                ledText.textContent = "24V POWER ON!";
+                ledText.className = "text-[11px] font-black uppercase tracking-wide text-emerald-400";
+                fanIcon.classList.add('spin-fan');
+                setTimeout(() => {
+                  if (state.activeTaskId === task.id) completeTask(task.id, 45, "Dialed In!");
+                }, 500);
+              }
+            } else {
+              sfxError();
+              shakeScreen();
+              haptic([25, 25]);
+              state.stress = clamp(state.stress + 5, 0, 100);
+              tb.classList.add('border-rose-500', 'bg-rose-900');
+              setTimeout(() => tb.classList.remove('border-rose-500', 'bg-rose-900'), 320);
+              updateHUD();
+            }
+          });
+          termCol.appendChild(tb);
+        });
+      }
+
+      // =========================================================================
+      // 11. MINI-GAME 4: REFRIGERANT CHARGING (ANALOG MANIFOLD GAUGE + FROST)
+      // =========================================================================
+      function renderChargingGame(container, task) {
+        let hoseConnected = false;
+        let valveOpen = false;
+        let psi = 76 + Math.floor(Math.random() * 14);
+        const targetMin = 118;
+        const targetMax = 128;
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5 text-slate-900">
+            <div id="chgStatus" class="text-[11px] font-extrabold text-center py-1.5 px-2.5 rounded-xl bg-cyan-50 text-cyan-900 border border-cyan-200">
+              Step 1: Connect the blue low-side hose to the R-410A unit!
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-3 border-2 border-slate-700 text-white flex flex-col items-center relative overflow-hidden">
+              <!-- Frost crystals overlay in sweet spot -->
+              <div id="chgFrost" class="hidden absolute top-2 left-3 text-lg opacity-85 pointer-events-none">❄️✨</div>
+              <!-- Vapor puff on bleed -->
+              <div id="chgVapor" class="hidden absolute top-2 right-3 text-lg opacity-90 pointer-events-none">💨</div>
+
+              <!-- Analog Circular Dial Gauge SVG -->
+              <svg viewBox="0 0 180 120" class="w-48 h-28">
+                <circle cx="90" cy="96" r="76" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+                <!-- Background arc (60 to 160 PSI) -->
+                <path d="M 28 96 A 62 62 0 0 1 152 96" fill="none" stroke="#334155" stroke-width="11" stroke-linecap="round"/>
+                <!-- Green sweet spot arc (approx 118-128 PSI => 58%-68%) -->
+                <path d="M 105 36 A 62 62 0 0 1 124 44" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="butt"/>
+                <!-- Red danger arc -->
+                <path d="M 136 53 A 62 62 0 0 1 152 96" fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="round"/>
+                <text x="90" y="64" font-family="Inter, sans-serif" font-weight="900" font-size="9" fill="#38bdf8" text-anchor="middle">R-410A</text>
+                <text id="chgPsiText" x="90" y="82" font-family="Inter, sans-serif" font-weight="900" font-size="16" fill="#fde047" text-anchor="middle">${Math.round(psi)}</text>
+                <!-- Sweeping Needle -->
+                <g id="chgNeedleGroup" transform="rotate(-60 90 96)">
+                  <line x1="90" y1="96" x2="90" y2="30" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <circle cx="90" cy="96" r="7" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+              </svg>
+
+              <div class="flex items-center justify-between w-full text-[10px] font-bold text-slate-300 -mt-1">
+                <span>60 PSI</span>
+                <span class="text-emerald-400 font-extrabold">Target: ${targetMin}–${targetMax}</span>
+                <span>160 PSI</span>
+              </div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <span id="chgCompIcon" class="text-sm">⚙️</span>
+                <div id="chgSubcool" class="text-[11px] font-bold text-slate-300">Superheat: High (Undercharged)</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="chgHoseBtn" class="py-2.5 px-2 rounded-xl font-black text-xs border-2 border-cyan-500 bg-cyan-500 text-white active:scale-95 transition">
+                🔌 Connect Hose
+              </button>
+              <button type="button" id="chgPurgeBtn" class="py-2.5 px-2 rounded-xl font-black text-xs border-2 border-slate-300 bg-slate-100 text-slate-700 active:scale-95 transition">
+                💨 Bleed / Recover
+              </button>
+            </div>
+
+            <button type="button" id="chgValveBtn" style="touch-action: none;" class="w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-blue-800 to-cyan-600 text-white shadow-md active:scale-95 transition">
+              🧊 Hold to Charge R-410A
+            </button>
+
+            <button type="button" id="chgDoneBtn" disabled class="w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition">
+              Lock In Charge (Hit ${targetMin}–${targetMax} PSI)
+            </button>
+          </div>
+        `;
+
+        const statusEl = document.getElementById('chgStatus');
+        const psiText = document.getElementById('chgPsiText');
+        const needle = document.getElementById('chgNeedleGroup');
+        const frost = document.getElementById('chgFrost');
+        const vapor = document.getElementById('chgVapor');
+        const compIcon = document.getElementById('chgCompIcon');
+        const subcool = document.getElementById('chgSubcool');
+        const hoseBtn = document.getElementById('chgHoseBtn');
+        const purgeBtn = document.getElementById('chgPurgeBtn');
+        const valveBtn = document.getElementById('chgValveBtn');
+        const doneBtn = document.getElementById('chgDoneBtn');
+
+        function updateChargeUI() {
+          const pct = clamp((psi - 60) / 100, 0, 1);
+          const deg = -90 + pct * 180;
+          needle.setAttribute('transform', `rotate(${deg.toFixed(1)} 90 96)`);
+          psiText.textContent = Math.round(psi);
+
+          if (psi >= targetMin && psi <= targetMax) {
+            psiText.setAttribute('fill', '#34d399');
+            frost.classList.remove('hidden');
+            subcool.textContent = "✓ Optimal Charge (10°F Subcool)";
+            subcool.className = "text-[11px] font-extrabold text-emerald-400";
+            doneBtn.disabled = false;
+            doneBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-emerald-600 hover:bg-emerald-500 text-white shadow-md active:scale-[0.98] transition";
+            doneBtn.textContent = "✓ Close Valve & Finish Charge";
+          } else if (psi > targetMax) {
+            psiText.setAttribute('fill', '#fb7185');
+            frost.classList.add('hidden');
+            subcool.textContent = "⚠️ Overcharged! Tap Bleed / Recover";
+            subcool.className = "text-[11px] font-extrabold text-rose-400";
+            doneBtn.disabled = true;
+            doneBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition";
+            doneBtn.textContent = `Too High (${Math.round(psi)} PSI)`;
+          } else {
+            psiText.setAttribute('fill', '#fde047');
+            frost.classList.add('hidden');
+            subcool.textContent = "Superheat: High (Undercharged)";
+            subcool.className = "text-[11px] font-bold text-slate-300";
+            doneBtn.disabled = true;
+            doneBtn.className = "w-full py-3 rounded-xl font-black text-sm bg-slate-200 text-slate-400 transition";
+            doneBtn.textContent = `Lock In Charge (Hit ${targetMin}–${targetMax} PSI)`;
+          }
+        }
+
+        hoseBtn.addEventListener('click', () => {
+          hoseConnected = true;
+          sfxWireSnap();
+          compIcon.classList.add('compressor-vib');
+          hoseBtn.textContent = "✓ Hose Connected";
+          hoseBtn.className = "py-2.5 px-2 rounded-xl font-black text-xs border-2 border-emerald-500 bg-emerald-500 text-white transition";
+          statusEl.textContent = "Hold to charge R-410A into 118–128 PSI!";
+          statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200";
+        });
+
+        purgeBtn.addEventListener('click', () => {
+          if (!hoseConnected) {
+            sfxError();
+            statusEl.textContent = "Connect the low-side hose first!";
+            return;
+          }
+          psi = clamp(psi - 6, 60, 160);
+          vapor.classList.remove('hidden');
+          setTimeout(() => vapor.classList.add('hidden'), 260);
+          sfxTorchHiss(0.45);
+          updateChargeUI();
+        });
+
+        const startValve = (e) => {
+          e.preventDefault();
+          if (!hoseConnected) {
+            sfxError();
+            statusEl.textContent = "⚠️ Connect the hose before charging!";
+            return;
+          }
+          valveOpen = true;
+        };
+        const stopValve = () => { valveOpen = false; };
+
+        valveBtn.addEventListener('pointerdown', startValve);
+        valveBtn.addEventListener('pointerup', stopValve);
+        valveBtn.addEventListener('pointerleave', stopValve);
+        valveBtn.addEventListener('pointercancel', stopValve);
+
+        doneBtn.addEventListener('click', () => {
+          if (psi >= targetMin && psi <= targetMax) {
+            completeTask(task.id, 50, "Clutch!");
+          }
+        });
+
+        let tickCount = 0;
+        activeLoops.charge = setInterval(() => {
+          if (!state.running || state.activeTaskId !== task.id) {
+            clearActiveLoops();
+            return;
+          }
+          if (state.paused) return;
+          if (valveOpen && hoseConnected) {
+            psi = clamp(psi + 2.3, 60, 160);
+            tickCount++;
+            if (tickCount % 2 === 0) sfxTorchHiss(0.35);
+            updateChargeUI();
+          }
+        }, 90);
+
+        updateChargeUI();
+      }
+
+      // =========================================================================
+      // 12. MINI-GAME 5: ROOFTOP BREAKER RESET (NEW!)
+      // =========================================================================
+      function renderBreakerGame(container, task) {
+        // Pick 3 random breakers to be tripped in a specific order
+        const order = [1, 2, 3, 4, 5, 6].sort(() => Math.random() - 0.5).slice(0, 3);
+        let stepIdx = 0;
+        let mainReady = false;
+        const states = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
+        order.forEach(num => { states[num] = false; });
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5 text-slate-900">
+            <div id="brkStatus" class="text-[11px] font-extrabold text-center py-1.5 px-2.5 rounded-xl bg-slate-100 text-slate-800 border border-slate-300">
+              Reset tripped breakers in order: <span class="text-rose-600">#${order.join(' → #')}</span>
+            </div>
+
+            <div class="bg-slate-800 rounded-2xl p-3 border-4 border-slate-600 shadow-inner">
+              <div class="grid grid-cols-2 gap-2" id="brkGrid"></div>
+            </div>
+
+            <button type="button" id="brkMainBtn" disabled class="w-full py-3.5 rounded-xl font-black text-sm bg-slate-200 text-slate-400 border-2 border-slate-300 transition">
+              🔌 MAIN DISCONNECT (LOCKED)
+            </button>
+          </div>
+        `;
+
+        const grid = document.getElementById('brkGrid');
+        const statusEl = document.getElementById('brkStatus');
+        const mainBtn = document.getElementById('brkMainBtn');
+
+        function renderPanel() {
+          grid.innerHTML = '';
+          for (let i = 1; i <= 6; i++) {
+            const isOn = states[i];
+            const isNext = !isOn && order[stepIdx] === i;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `p-2.5 rounded-xl border-2 flex items-center justify-between font-black text-xs transition active:scale-95 ${
+              isOn
+                ? 'bg-slate-700 border-emerald-500/70 text-emerald-300'
+                : isNext
+                  ? 'bg-amber-950 border-amber-400 text-amber-300 urgent-pulse'
+                  : 'bg-rose-950 border-rose-500 text-rose-300'
+            }`;
+            btn.innerHTML = `
+              <span>B${i}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] ${isOn ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">${isOn ? 'ON' : 'TRIP'}</span>
+            `;
+            btn.addEventListener('click', () => {
+              if (states[i]) return;
+              if (order[stepIdx] === i) {
+                states[i] = true;
+                stepIdx++;
+                sfxBreakerClunk(false);
+                haptic(25);
+                if (stepIdx >= order.length) {
+                  mainReady = true;
+                  statusEl.textContent = "✓ Breakers clear! Throw the MAIN DISCONNECT!";
+                  statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200";
+                  mainBtn.disabled = false;
+                  mainBtn.className = "w-full py-3.5 rounded-xl font-black text-sm bg-gradient-to-r from-emerald-600 to-green-500 hover:from-emerald-500 text-white shadow-lg border-2 border-emerald-300 active:scale-95 transition";
+                  mainBtn.textContent = "⚡ SNAP MAIN DISCONNECT ON";
+                }
+                renderPanel();
+              } else {
+                sfxError();
+                shakeScreen();
+                haptic([30, 20]);
+                state.stress = clamp(state.stress + 5, 0, 100);
+                statusEl.innerHTML = `⚠️ Out of order! Flip <span class="text-rose-600 font-black">#${order[stepIdx]}</span> next!`;
+                updateHUD();
+              }
+            });
+            grid.appendChild(btn);
+          }
+        }
+
+        mainBtn.addEventListener('click', () => {
+          if (!mainReady) return;
+          sfxBreakerClunk(true);
+          haptic([40, 20, 50]);
+          burstEmoji('⚡', 8);
+          completeTask(task.id, 45, "Power On!");
+        });
+
+        renderPanel();
+      }
+
+      // =========================================================================
+      // 13. MINI-GAME 6: COPPER PIPE BRAZING (SPARKS, SMOKE & MULTI-LAYER FLAME)
+      // =========================================================================
+      function renderBrazeGame(container, task) {
+        let n2On = false;
+        let flameMix = 50;
+        let temp = 15;
+        let rod = 0;
+        let heating = false;
+        let feeding = false;
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-2.5 text-slate-900">
+            <div id="brzStatus" class="text-[11px] font-extrabold text-center py-1.5 px-2 rounded-xl bg-orange-50 text-orange-900 border border-orange-200">
+              1. Turn ON N₂ Purge • 2. Neutral flame • 3. Heat &amp; feed rod!
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-3 border-2 border-slate-700">
+              <svg viewBox="0 0 260 92" class="w-full h-24" id="brzSvg">
+                <rect x="10" y="38" width="240" height="22" rx="4" fill="#b45309"/>
+                <rect id="brzJoint" x="98" y="35" width="64" height="28" rx="4" fill="#c2410c"/>
+                <line id="brzN2Line" x1="16" y1="49" x2="244" y2="49" stroke="#38bdf8" stroke-width="3" class="n2-flow-line hidden"/>
+                <rect id="brzFillet" x="125" y="34" width="10" height="30" rx="3" fill="#e2e8f0" opacity="0"/>
+                <!-- Multi-layer Torch Flame -->
+                <g id="brzFlameGroup" opacity="0">
+                  <polygon id="brzFlameOuter" points="130,36 116,4 144,4" fill="#38bdf8" opacity="0.85"/>
+                  <polygon points="130,34 123,12 137,12" fill="#e0f2fe"/>
+                </g>
+                <!-- Dynamic Sparks / Smoke layer -->
+                <g id="brzFx"></g>
+              </svg>
+              <div class="grid grid-cols-2 gap-2 text-[10px] font-bold text-slate-300 mt-1">
+                <div>Joint Heat: <span id="brzTempText" class="text-amber-300">15%</span> <span class="text-emerald-400">(66–88%)</span></div>
+                <div class="text-right">Sil-Fos Fill: <span id="brzRodText" class="text-sky-300">0%</span></div>
+              </div>
+              <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-1 border border-slate-600 relative">
+                <div class="absolute top-0 bottom-0 bg-emerald-500/35 border-x border-emerald-400" style="left: 66%; width: 22%;"></div>
+                <div id="brzTempBar" class="h-full bg-gradient-to-r from-amber-500 via-red-500 to-rose-400 transition-all duration-100" style="width: 15%"></div>
+              </div>
+              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+                <div id="brzRodBar" class="h-full bg-gradient-to-r from-slate-300 to-sky-300 transition-all duration-100" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <button type="button" id="brzN2Btn" class="w-full py-2 rounded-xl font-black text-xs border-2 border-slate-300 bg-slate-100 text-slate-700 active:scale-95 transition">
+              💨 Dry Nitrogen Purge: OFF
+            </button>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2">
+              <div class="flex justify-between text-[10px] font-extrabold text-slate-600 mb-1">
+                <span>Acetylene</span>
+                <span id="brzFlameLabel" class="text-emerald-700">Neutral Blue Cone ✓</span>
+                <span>Oxygen</span>
+              </div>
+              <input id="brzFlameSlider" type="range" min="0" max="100" value="50" class="w-full accent-blue-700" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="brzHeatBtn" style="touch-action: none;" class="py-3 rounded-xl font-black text-xs bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-md active:scale-95 transition">
+                🔥 Hold to Heat
+              </button>
+              <button type="button" id="brzRodBtn" style="touch-action: none;" class="py-3 rounded-xl font-black text-xs bg-gradient-to-r from-slate-700 to-blue-800 text-white shadow-md active:scale-95 transition">
+                🥢 Feed Sil-Fos Rod
+              </button>
+            </div>
+          </div>
+        `;
+
+        const statusEl = document.getElementById('brzStatus');
+        const joint = document.getElementById('brzJoint');
+        const n2Line = document.getElementById('brzN2Line');
+        const fillet = document.getElementById('brzFillet');
+        const flameGroup = document.getElementById('brzFlameGroup');
+        const flameOuter = document.getElementById('brzFlameOuter');
+        const brzFx = document.getElementById('brzFx');
+        const tempText = document.getElementById('brzTempText');
+        const rodText = document.getElementById('brzRodText');
+        const tempBar = document.getElementById('brzTempBar');
+        const rodBar = document.getElementById('brzRodBar');
+        const n2Btn = document.getElementById('brzN2Btn');
+        const flameSlider = document.getElementById('brzFlameSlider');
+        const flameLabel = document.getElementById('brzFlameLabel');
+        const heatBtn = document.getElementById('brzHeatBtn');
+        const rodBtn = document.getElementById('brzRodBtn');
+
+        function spawnBrazeDot(isSmoke) {
+          if (brzFx.childNodes.length > 10) return;
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', String(130 + (Math.random() - 0.5) * 26));
+          c.setAttribute('cy', String(isSmoke ? 26 - Math.random() * 14 : 34 + (Math.random() - 0.5) * 14));
+          c.setAttribute('r', String(isSmoke ? 4 + Math.random() * 3 : 1.6 + Math.random() * 1.4));
+          c.setAttribute('fill', isSmoke ? '#94a3b8' : '#fde047');
+          c.setAttribute('opacity', isSmoke ? '0.6' : '0.95');
+          brzFx.appendChild(c);
+          setTimeout(() => c.remove(), 220);
+        }
+
+        n2Btn.addEventListener('click', () => {
+          n2On = !n2On;
+          sfxWireSnap();
+          n2Line.classList.toggle('hidden', !n2On);
+          n2Btn.textContent = n2On ? "✓ Dry Nitrogen Purge: ON" : "💨 Dry Nitrogen Purge: OFF";
+          n2Btn.className = n2On
+            ? "w-full py-2 rounded-xl font-black text-xs border-2 border-sky-500 bg-sky-500 text-white transition"
+            : "w-full py-2 rounded-xl font-black text-xs border-2 border-slate-300 bg-slate-100 text-slate-700 active:scale-95 transition";
+        });
+
+        flameSlider.addEventListener('input', () => {
+          flameMix = Number(flameSlider.value);
+          if (flameMix >= 40 && flameMix <= 64) {
+            flameLabel.textContent = "Neutral Blue Cone ✓";
+            flameLabel.className = "text-emerald-700";
+          } else if (flameMix < 40) {
+            flameLabel.textContent = "Too Much Acetylene";
+            flameLabel.className = "text-amber-600";
+          } else {
+            flameLabel.textContent = "Too Much Oxygen";
+            flameLabel.className = "text-rose-600";
+          }
+        });
+
+        heatBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); heating = true; });
+        heatBtn.addEventListener('pointerup', () => { heating = false; });
+        heatBtn.addEventListener('pointerleave', () => { heating = false; });
+        heatBtn.addEventListener('pointercancel', () => { heating = false; });
+
+        rodBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); feeding = true; });
+        rodBtn.addEventListener('pointerup', () => { feeding = false; });
+        rodBtn.addEventListener('pointerleave', () => { feeding = false; });
+        rodBtn.addEventListener('pointercancel', () => { feeding = false; });
+
+        activeLoops.braze = setInterval(() => {
+          if (!state.running || state.activeTaskId !== task.id) {
+            clearActiveLoops();
+            return;
+          }
+          if (state.paused) return;
+
+          const neutral = flameMix >= 40 && flameMix <= 64;
+          if (heating) {
+            temp = clamp(temp + (neutral ? 3.2 : 1.5), 15, 100);
+            flameGroup.setAttribute('opacity', String(0.75 + Math.random() * 0.25));
+            flameOuter.setAttribute('fill', neutral ? '#38bdf8' : (flameMix < 40 ? '#f59e0b' : '#f43f5e'));
+            spawnBrazeDot(false);
+            if (!n2On && temp > 40) spawnBrazeDot(true);
+            sfxTorchHiss(0.5);
+          } else {
+            temp = clamp(temp - 1.1, 15, 100);
+            flameGroup.setAttribute('opacity', '0');
+          }
+
+          if (feeding) {
+            if (!n2On) {
+              statusEl.textContent = "⚠️ Turn ON Dry Nitrogen Purge first!";
+              statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+              spawnBrazeDot(true);
+            } else if (temp >= 66 && temp <= 88) {
+              rod = clamp(rod + 5.8, 0, 100);
+              spawnBrazeDot(false);
+              statusEl.textContent = "🔥 Sweet spot! Smooth silver-copper fillet flowing...";
+              statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200";
+              sfxTorchHiss(0.8);
+            } else if (temp < 66) {
+              statusEl.textContent = "Too cold! Heat joint to 66–88% cherry-red.";
+              statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2 rounded-xl bg-amber-50 text-amber-900 border border-amber-200";
+            } else {
+              shakeScreen();
+              statusEl.textContent = "⚠️ Overheating! Let joint cool into 66–88%.";
+              statusEl.className = "text-[11px] font-extrabold text-center py-1.5 px-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
+            }
+          }
+
+          if (temp > 88) joint.setAttribute('fill', '#fef08a');
+          else if (temp >= 66) joint.setAttribute('fill', '#ef4444');
+          else if (temp >= 42) joint.setAttribute('fill', '#ea580c');
+          else joint.setAttribute('fill', '#c2410c');
+
+          fillet.setAttribute('opacity', String(rod / 100));
+          tempText.textContent = `${Math.round(temp)}%`;
+          rodText.textContent = `${Math.round(rod)}%`;
+          tempBar.style.width = `${temp}%`;
+          rodBar.style.width = `${rod}%`;
+
+          if (rod >= 100) {
+            clearActiveLoops();
+            completeTask(task.id, 65, "Clean Braze!");
+          }
+        }, 90);
+      }
+
+      // =========================================================================
+      // 14. INCOMING PHONE CALLS (LOOPING RINGTONE)
+      // =========================================================================
+      function startRingLoop() {
+        if (activeLoops.ring) clearInterval(activeLoops.ring);
+        sfxRing();
+        activeLoops.ring = setInterval(() => {
+          if (!state.running || state.paused || !state.activeCall) {
+            clearInterval(activeLoops.ring);
+            activeLoops.ring = null;
+            return;
+          }
+          sfxRing();
+        }, 1600);
+      }
+
+      function triggerIncomingCall() {
+        const caller = CALLERS[Math.floor(Math.random() * CALLERS.length)];
+        state.activeCall = caller;
+
+        const avatar = document.getElementById('callAvatar');
+        avatar.className = `w-28 h-28 rounded-full bg-gradient-to-br ${caller.bg} flex items-center justify-center text-5xl shadow-2xl border-4 border-white/20`;
+        avatar.textContent = caller.avatar;
+        document.getElementById('callerName').textContent = caller.name;
+        document.getElementById('callerTag').textContent = caller.role;
+        document.getElementById('callActionsInitial').classList.remove('hidden');
+        document.getElementById('callDialogueBox').classList.add('hidden');
+        document.getElementById('callRingAvatarWrap').classList.add('animate-ring');
+        document.getElementById('callModal').classList.remove('hidden');
+        startRingLoop();
+      }
+
+      function ignoreCall() {
+        const c = state.activeCall;
+        if (!c) return;
+        if (activeLoops.ring) { clearInterval(activeLoops.ring); activeLoops.ring = null; }
+        state.stress = clamp(state.stress + (c.id === 'mike' ? 16 : 8), 0, 100);
+        sfxError();
+        shakeScreen();
+        spawnFloatingText(`Sent ${c.name} to VM`, "text-rose-300");
+        setTicker(`Missed call from ${c.name}.`);
+        state.activeCall = null;
+        document.getElementById('callModal').classList.add('hidden');
+        updateHUD();
+      }
+
+      function answerCall() {
+        const c = state.activeCall;
+        if (!c) return;
+        if (activeLoops.ring) { clearInterval(activeLoops.ring); activeLoops.ring = null; }
+        state.callsAnswered += 1;
+        document.getElementById('callRingAvatarWrap').classList.remove('animate-ring');
+        document.getElementById('callActionsInitial').classList.add('hidden');
+
+        if (!state.callerBags) state.callerBags = { cari: [], mike: [], shane: [] };
+        if (!state.callerBags[c.id]) state.callerBags[c.id] = [];
+        if (!state.lastCallerMsgIdx) state.lastCallerMsgIdx = { cari: -1, mike: -1, shane: -1 };
+        const msgIdx = nextFromBag(c.messages.length, state.callerBags[c.id], state.lastCallerMsgIdx[c.id]);
+        state.lastCallerMsgIdx[c.id] = msgIdx;
+        const msg = c.messages[msgIdx];
+        document.getElementById('callMessage').textContent = `"${msg}"`;
+        const choicesDiv = document.getElementById('callChoices');
+        choicesDiv.innerHTML = '';
+
+        c.choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = "w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-[0.98]";
+          btn.textContent = ch.label;
+          btn.addEventListener('click', () => {
+            state.stress = clamp(state.stress + ch.stress, 0, 100);
+            state.energy = clamp(state.energy + ch.energy, 0, 100);
+            state.score += ch.pts;
+            sfxComboSuccess(2);
+            haptic(25);
+            spawnFloatingText(`${c.name} +${ch.pts} pts!`, "text-emerald-300");
+            setTicker(`Good call with ${c.name}!`);
+            state.activeCall = null;
+            document.getElementById('callModal').classList.add('hidden');
+            updateHUD();
+          });
+          choicesDiv.appendChild(btn);
+        });
+
+        document.getElementById('callDialogueBox').classList.remove('hidden');
+        playTone(540, 0.08, 'sine', 0.06);
+      }
+
+      // Wire static buttons cleanly
+      document.getElementById('startBtn').addEventListener('click', startGame);
+      document.getElementById('playAgainBtn').addEventListener('click', startGame);
+      document.getElementById('closeMgBtn').addEventListener('click', closeMiniGame);
+      document.getElementById('pauseToggleBtn').addEventListener('click', togglePause);
+      document.getElementById('resumeBtn').addEventListener('click', togglePause);
+      document.getElementById('quitToTitleBtn').addEventListener('click', quitToTitle);
+      document.getElementById('ignoreCallBtn').addEventListener('click', ignoreCall);
+      document.getElementById('answerCallBtn').addEventListener('click', answerCall);
+      document.getElementById('lunchBreakBtn').addEventListener('click', () => {
+        if (state.lunchEarned && !state.lunchUsed) {
+          state.lunchUsed = true;
+          claimReward('chicken');
+        }
+      });
+
+      // =========================================================================
+      // 15. PWA INSTALL BUTTON & SAFE SERVICE WORKER REGISTRATION
+      // =========================================================================
+      let deferredInstallPrompt = null;
+      const installAppBtn = document.getElementById('installAppBtn');
+      const installModal = document.getElementById('installModal');
+      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+
+      const isStandalone = () => {
+        try {
+          return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        } catch (e) {
+          return false;
+        }
+      };
+
+      if (installAppBtn && isStandalone()) {
+        installAppBtn.classList.add('hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (installAppBtn && !isStandalone()) installAppBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installAppBtn) installAppBtn.classList.add('hidden');
+      });
+
+      if (installAppBtn) {
+        installAppBtn.addEventListener('click', async () => {
+          if (deferredInstallPrompt) {
+            try {
+              deferredInstallPrompt.prompt();
+              await deferredInstallPrompt.userChoice;
+              deferredInstallPrompt = null;
+              return;
+            } catch (e) {}
+          }
+          if (installModal) installModal.classList.remove('hidden');
+        });
+      }
+
+      if (closeInstallModalBtn && installModal) {
+        closeInstallModalBtn.addEventListener('click', () => installModal.classList.add('hidden'));
+      }
+
+      try {
+        const proto = window.location && window.location.protocol;
+        if ('serviceWorker' in navigator && (proto === 'https:' || (proto === 'http:' && window.location.hostname === 'localhost'))) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+          });
+        }
+      } catch (e) {}
+
+      // Init saved career stats
+      loadCareer();
+    });
+  </script>
+</body>
+</html>
